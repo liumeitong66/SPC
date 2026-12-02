@@ -14,7 +14,7 @@
     '告警规则详情': '13A-告警规则详情.html',
     '设备运行监控': '07-数据上传监控.html',
     '设备管理': '08-设备与区域管理.html',
-    '用户管理': '10-用户管理.html',
+    '用户授权': '10-用户管理.html',
     '角色管理': '11-角色管理.html',
     '个人中心': '12-个人中心.html'
   };
@@ -54,7 +54,7 @@
     { id: 'alert-analysis', name: '告警分析', selected: true, features: ['查看与查询', '查看报警记录'] },
     { id: 'alert-management', name: '告警管理', features: ['查看与查询', '新增规则', '编辑规则', '启停规则', '删除规则'] },
     { id: 'device-management', name: '设备管理', features: ['查看与查询', '新增设备', '区域管理', '查看本机 SPC', '编辑设备', '启停设备', '删除设备'] },
-    { id: 'user-management', name: '用户管理', features: ['查看与查询', '新增用户', '编辑用户', '启停用户', '删除用户'] },
+    { id: 'user-management', name: '用户授权', features: ['查看与查询', '新增用户', '编辑用户', '启停用户', '删除用户'] },
     { id: 'role-management', name: '角色管理', features: ['查看与查询', '新增角色', '编辑角色', '菜单权限', '启停角色', '删除角色'] },
     { id: 'personal-center', name: '个人中心', features: ['查看页面', '修改密码', '基本设置', '导出任务管理'] }
   ];
@@ -132,7 +132,7 @@
     { key: 'deviceCount', label: '覆盖设备数', group: '基础信息' },
     { key: 'deviceNames', label: '设备SN', group: '基础信息' },
     { key: 'boardTotal', label: '板卡总数', group: '板卡指标' },
-    { key: 'boardGood', label: '板卡良品总数', group: '板卡指标' },
+    { key: 'boardGood', label: '板卡良品数', group: '板卡指标' },
     { key: 'boardDppm', label: '板卡DPPM', group: '板卡指标' },
     { key: 'boardYield', label: '板卡良率（%）', group: '板卡指标' },
     { key: 'boardNg', label: '板卡不良总数', group: '板卡指标' },
@@ -165,7 +165,7 @@
     { key: 'deviceName', label: '设备名称', group: '基础信息' },
     { key: 'deviceSn', label: '设备SN', group: '基础信息' },
     { key: 'projectCount', label: '检测模板数', group: '基础信息' },
-    ...projectColumns.filter(column => column.group !== '基础信息'),
+    ...projectColumns.filter(column => column.group !== '基础信息').map(column => column.key === 'boardGood' ? { ...column, label: '板卡良品总数' } : column),
     { key: 'lastDataTime', label: '最后数据时间', group: '基础信息' }
   ];
   const defaultDeviceColumnKeys = ['index', 'deviceName', 'deviceSn', 'projectCount', 'boardTotal', 'boardYield', 'boardDppm', 'boardFalseRate', 'boardMiss', 'boardMissRate', 'boardPassRate', 'componentDppm', 'componentNgRate', 'lastDataTime'];
@@ -358,7 +358,7 @@
       if (selectable && column.key === 'projectNames') return `<td data-column-key="projectNames">${deviceProjectValueMarkup(row.projectNames, '全部模板名称')}</td>`;
       if (column.key === 'projectName') return `<td data-column-key="projectName"><a href="#" class="project-link" data-project-uuid="${row.projectUuid}">${row.projectName}</a></td>`;
       if (column.key === 'deviceNames') return `<td data-column-key="deviceNames" class="device-sn-list" title="${row.deviceNames || ''}">${row.deviceNames || '—'}</td>`;
-       if (column.key === 'deviceName') return `<td data-column-key="deviceName"><a href="#" class="device-link" data-device-name="${row.deviceName}" title="点击后提示跳转至本机 SPC">${row.deviceName}</a></td>`;
+       if (column.key === 'deviceName') return `<td data-column-key="deviceName"><a href="${document.body.dataset.page === 'device-quality' ? '09A-设备检测数据.html?device=' + encodeURIComponent(row.deviceName) + '&mouth=' + encodeURIComponent(currentMouth) : '#'}" class="device-link" data-device-name="${row.deviceName}" title="查看设备检测数据">${row.deviceName}</a></td>`;
       return `<td data-column-key="${column.key}" class="${numeric}${column.key === 'projectUuid' ? ' uuid' : ''}">${row[column.key] ?? '—'}</td>`;
     }).join('')}</tr>`).join('');
     return `<colgroup>${selectable ? '<col style="width:44px">' : ''}${cols}</colgroup><thead><tr>${selectable ? '<th class="device-select-cell"><input class="device-select-all" type="checkbox" aria-label="全选设备"></th>' : ''}${heads}</tr></thead><tbody>${body}</tbody>`;
@@ -781,14 +781,13 @@
       boardNgRate: summary.boardTotal ? boardNg / summary.boardTotal * 100 : 0,
       boardFalseRate: summary.boardTotal ? summary.boardFalse / summary.boardTotal * 100 : 0,
       boardPassRate: summary.boardTotal ? summary.boardPass / summary.boardTotal * 100 : 0,
-      boardDetectionNgRate: summary.boardTotal ? (summary.boardTotal - summary.boardPass) / summary.boardTotal * 100 : 0,
+      boardNg,
       componentOkRate: summary.componentTotal ? (summary.componentTotal - summary.componentNg) / summary.componentTotal * 100 : 0,
       componentDppm: summary.componentTotal ? summary.componentNg / summary.componentTotal * 1000000 : 0,
       componentNgRate: summary.componentTotal ? summary.componentNg / summary.componentTotal * 100 : 0,
       componentFalseDppm: summary.componentTotal ? summary.componentFalse / summary.componentTotal * 1000000 : 0,
       componentFalseRate: summary.componentTotal ? summary.componentFalse / summary.componentTotal * 100 : 0,
-      componentPassRate: summary.componentTotal ? summary.componentPass / summary.componentTotal * 100 : 0,
-      componentDetectionNgRate: summary.componentTotal ? (summary.componentTotal - summary.componentPass) / summary.componentTotal * 100 : 0
+      componentPassRate: summary.componentTotal ? summary.componentPass / summary.componentTotal * 100 : 0
     };
   }
 
@@ -813,12 +812,12 @@
     const isMachineMouth = mouth === 'original';
     setMetric(boardMetrics[0], 'PCB 检测数', `${number(summary.boardTotal)}<small>块</small>`);
     setMetric(boardMetrics[1], isMachineMouth ? '板卡直通率 ⓘ' : '板卡误报率 ⓘ', `${(isMachineMouth ? summary.boardPassRate : summary.boardFalseRate).toFixed(2)}<small>%</small>`);
-    setMetric(boardMetrics[2], '板卡 NG 率 ⓘ', `${summary.boardDetectionNgRate.toFixed(2)}<small>%</small>`);
-    setMetric(boardMetrics[3], '板卡不良率 ⓘ', `${summary.boardNgRate.toFixed(2)}<small>%</small>`);
+    setMetric(boardMetrics[2], '板卡不良率 ⓘ', `${summary.boardNgRate.toFixed(2)}<small>%</small>`);
+    setMetric(boardMetrics[3], '板卡不良数 ⓘ', `${number(summary.boardNg)}<small>块</small>`);
     setMetric(componentMetrics[0], '器件检测数', `${number(summary.componentTotal)}<small>个</small>`);
     setMetric(componentMetrics[1], isMachineMouth ? '器件直通率 ⓘ' : '器件误报率 ⓘ', `${(isMachineMouth ? summary.componentPassRate : summary.componentFalseRate).toFixed(2)}<small>%</small>`);
-    setMetric(componentMetrics[2], '器件 NG 率 ⓘ', `${summary.componentDetectionNgRate.toFixed(2)}<small>%</small>`);
-    setMetric(componentMetrics[3], '器件不良率 ⓘ', `${summary.componentNgRate.toFixed(2)}<small>%</small>`);
+    setMetric(componentMetrics[2], '器件不良率 ⓘ', `${summary.componentNgRate.toFixed(2)}<small>%</small>`);
+    setMetric(componentMetrics[3], '器件不良数 ⓘ', `${number(summary.componentNg)}<small>个</small>`);
     const panelSub = document.querySelector('.table-panel .panel-sub');
     if (panelSub) panelSub.textContent = `共 ${sourceProjects.length} 个项目`;
     if (selectedDevice) {
@@ -1754,8 +1753,8 @@
   function normalizeRequestedNavigation() {
     const nav = document.querySelector('.nav');
     if (!nav) return;
-    const labels = ['项目统计','设备分析','缺陷分析','误报分析','不良分析','告警分析','单板查询','设备运行监控','设备管理','告警管理','用户管理','角色管理'];
-    const routes = {'项目统计':'01-项目统计首页.html','设备分析':'09-设备质量分析.html','缺陷分析':'03-缺陷分析.html','误报分析':'04-误报分析.html','不良分析':'04A-不良导出.html','告警分析':'13-品质预警.html','单板查询':'02-单板查询与结果追溯.html','设备运行监控':'07-数据上传监控.html','设备管理':'08-设备与区域管理.html','告警管理':'14-告警管理.html','用户管理':'10-用户管理.html','角色管理':'11-角色管理.html'};
+    const labels = ['项目统计','设备分析','缺陷分析','误报分析','不良分析','告警分析','单板查询','设备运行监控','设备管理','告警管理','用户授权','角色管理'];
+    const routes = {'项目统计':'01-项目统计首页.html','设备分析':'09-设备质量分析.html','缺陷分析':'03-缺陷分析.html','误报分析':'04-误报分析.html','不良分析':'04A-不良导出.html','告警分析':'13-品质预警.html','单板查询':'02-单板查询与结果追溯.html','设备运行监控':'07-数据上传监控.html','设备管理':'08-设备与区域管理.html','告警管理':'14-告警管理.html','用户授权':'10-用户管理.html','角色管理':'11-角色管理.html'};
     const items = Array.from(nav.children).filter(item => item.matches('.nav-item,.item'));
     const groups = Array.from(nav.children).filter(item => item.classList.contains('group'));
     const find = label => items.find(item => label === '项目统计' ? /项目统计|项目统计|项目统计/.test(getText(item)) : getText(item).includes(label));
@@ -2001,7 +2000,7 @@
       if (target.matches('.device-link')) {
         event.preventDefault();
         const deviceName = target.dataset.deviceName || getText(target);
-        if (document.body.dataset.page === 'device-quality') { openLocalSpc(); return; }
+        if (document.body.dataset.page === 'device-quality') { window.location.href = '09A-设备检测数据.html?device=' + encodeURIComponent(deviceName) + '&mouth=' + encodeURIComponent(currentMouth); return; }
         window.location.href = `01-项目统计首页.html?device=${encodeURIComponent(deviceName)}`;
         return;
       }
