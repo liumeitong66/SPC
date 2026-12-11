@@ -12,6 +12,14 @@
   };
   const save = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch {} };
   const clamp = (value, lower, upper) => Math.min(upper, Math.max(lower, value));
+  function applyChartSize(element,width,height){
+    element.style.setProperty('width', `${Math.round(width)}px`, 'important');
+    element.style.setProperty('height', `${Math.round(height)}px`, 'important');
+    element.style.setProperty('flex', '0 0 auto', 'important');
+    if(page==='defect-analysis-machine'&&element.matches('[data-overview-chart]')){
+      element.parentElement.style.setProperty('--component-overview-width', `${Math.round(width)}px`);
+    }
+  }
   function prepareGroup(parent) {
     if (!parent || parent.hasAttribute('data-layout-group')) return;
     const children = charts().filter(chart => chart.parentElement === parent);
@@ -41,9 +49,7 @@
       const move = e => {
         const width = clamp(start.width + e.clientX - x, Math.min(260, available), available);
         const height = clamp(start.height + e.clientY - y, 180, Math.max(180, window.innerHeight * 0.85));
-        element.style.setProperty('width', `${Math.round(width)}px`, 'important');
-        element.style.setProperty('height', `${Math.round(height)}px`, 'important');
-        element.style.setProperty('flex', '0 0 auto', 'important');
+        applyChartSize(element,width,height);
       };
       const finish = () => {
         window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', finish); window.removeEventListener('pointercancel', finish);
@@ -64,9 +70,8 @@
     if (size && Number.isFinite(size.width) && Number.isFinite(size.height)) {
       element.dataset.layoutResized = '';
       const available = element.parentElement.getBoundingClientRect().width;
-      element.style.setProperty('width', `${Math.round(clamp(size.width, Math.min(260, available), available))}px`, 'important');
-      element.style.setProperty('height', `${Math.round(clamp(size.height, 180, Math.max(180, innerHeight * .85)))}px`, 'important');
-      element.style.setProperty('flex', '0 0 auto', 'important');
+      applyChartSize(element,clamp(size.width, Math.min(260, available), available),
+        clamp(size.height, 180, Math.max(180, innerHeight * .85)));
     }
     element.style.position = 'relative';
     const drag = document.createElement('button'); drag.type = 'button'; drag.className = 'quality-component-drag shared-layout-drag'; drag.draggable = true; drag.title = '拖动调整位置'; drag.setAttribute('aria-label',drag.title); drag.textContent = '⠿';

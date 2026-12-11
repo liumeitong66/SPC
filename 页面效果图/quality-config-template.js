@@ -69,15 +69,59 @@
   }
 
 
+const isSectorChart=type=>type==='pie'||type==='donut';
+const sectorSortOptions=[
+  ['扇区字段值','按照扇区字段类别进行排序，如数值大小、文本字母顺序、选项顺序等'],
+  ['扇区数值','按照扇区的数值大小进行排序'],
+  ['记录顺序','按照所选视图中记录的顺序进行排序']
+];
+
+function normalizeSort(order,type){
+  if(isSectorChart(type))return ({横轴值:'扇区字段值',纵轴值:'扇区数值',字段值:'扇区数值'})[order]||order;
+  return ({扇区字段值:'横轴值',扇区数值:'纵轴值'})[order]||order;
+}
+
+function sortSectorRows(rows,order,direction,dimension){
+  const basis=normalizeSort(order,'pie');
+  if(basis==='记录顺序')return rows;
+  const optionOrder=window.spcChartScopeOptionOrder?.(dimension)||[];
+  const rank=new Map(optionOrder.map((label,index)=>[label,index]));
+  const orderedOptions=rows.every(row=>rank.has(row.label));
+  const numericLabels=rows.every(row=>String(row.label).trim()!==''&&Number.isFinite(Number(row.label)));
+  const sign=direction==='倒序'?-1:1;
+  return rows.sort((a,b)=>{
+    if(basis==='扇区数值')return sign*(Number(a.value)-Number(b.value));
+    if(orderedOptions)return sign*(rank.get(a.label)-rank.get(b.label));
+    if(numericLabels)return sign*(Number(a.label)-Number(b.label));
+    return sign*String(a.label).localeCompare(String(b.label),'zh-CN',{numeric:true});
+  });
+}
+
 function syncAxisSort(drawer,type){
-  if(!/^(line|bar|horizontalBar|area|scatter)/.test(type||''))return {changed:false};
   const group=drawer.querySelector('[data-quality-group]'),axis=drawer.querySelector('[data-quality-axis-sort] .quality-segment-three'),vertical=axis?.querySelector('[data-quality-vertical-sort]');
   if(!axis||!vertical)return {changed:false};
-  vertical.hidden=group?.checked!==false;vertical.style.display=vertical.hidden?'none':'';
+  const sector=isSectorChart(type);
+  const options=sector?sectorSortOptions:[['横轴值'],['纵轴值'],['记录顺序']];
+  if(axis.classList.contains('quality-sector-sort-options')!==sector){
+    axis.classList.toggle('quality-sector-sort-options',sector);
+    [...axis.querySelectorAll('button')].forEach((button,index)=>{
+      const [label,description]=options[index];
+      button.textContent=label;
+      if(!description){button.removeAttribute('aria-description');return;}
+      const icon=document.createElement('span');
+      icon.className='quality-sector-sort-hint';
+      icon.dataset.sortHelp=description;
+      icon.setAttribute('aria-hidden','true');
+      button.append(icon);
+      button.setAttribute('aria-description',description);
+    });
+  }
+  if(!sector&&!/^(line|bar|horizontalBar|area|scatter)/.test(type||''))return {changed:false};
+  vertical.hidden=!sector&&group?.checked!==false;vertical.style.display=vertical.hidden?'none':'';
   axis.style.gridTemplateColumns=vertical.hidden?'repeat(2,minmax(0,1fr))':'repeat(3,minmax(0,1fr))';
   const changed=vertical.hidden&&vertical.classList.contains('is-active');
   if(changed){vertical.classList.remove('is-active');axis.querySelector('button:not([data-quality-vertical-sort])')?.classList.add('is-active')}
   return {changed,sortBy:axis.querySelector('button.is-active')?.textContent.trim()};
 }
-window.spcQualityConfigTemplate={syncAxisSort,metricMarkup:metricCardConfigMarkup,drawerMarkup:qualityEditorDrawerMarkup,chartCustomMarkup:qualityChartCustomMarkup,renderTypePicker:renderQualityChartTypePicker,chartTypes:qualityChartTypes};
+window.spcQualityConfigTemplate={syncAxisSort,normalizeSort,sortSectorRows,metricMarkup:metricCardConfigMarkup,drawerMarkup:qualityEditorDrawerMarkup,chartCustomMarkup:qualityChartCustomMarkup,renderTypePicker:renderQualityChartTypePicker,chartTypes:qualityChartTypes};
 })();

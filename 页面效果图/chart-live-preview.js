@@ -6,6 +6,7 @@
   const check = (root, label) => [...(root?.querySelectorAll('label.quality-config-check') || [])].find(node => node.textContent.trim() === label)?.querySelector('input')?.checked;
   const color = (root, name, fallback) => q(root, `[data-chart-color="${name}"]`)?._color?.hex || fallback;
   const bySummary = (root, title) => [...(root?.querySelectorAll('details') || [])].find(node => q(node, 'summary')?.textContent.trim() === title);
+  const fontSizeFor = size => Number(size) >= 10 && Number(size) <= 36 ? Number(size) : 12;
   const pct = name => /率|占比/.test(name);
   const themeSchemes = [
     {id:'default',label:'默认',colors:['#3478f6','#6c9cf8','#74c6b5','#efbb78','#9586df','#43b8ed']},
@@ -110,6 +111,10 @@
   function render(chart, drawer) {
     const body=q(chart,'.quality-chart-body'),base=q(drawer,'[data-chart-panel="base"]'),custom=q(drawer,'[data-chart-panel="custom"]');if(!body||!base)return false;
     const type=q(base,'[data-quality-config="type"]')?.value,dimension=q(base,'[data-quality-config="dimension"]')?.value,measure=q(base,'[data-quality-config="measure"]')?.value;
+    const fontSize = fontSizeFor(select(custom, '字号'));
+    if (!window.spcChartUsesDefault || document.body.dataset.page === 'device-quality') {
+      chart.dataset.chartFontSize = String(fontSize);
+    }
     if(type==='heatmap'){
       const scheme=schemeFor(chart),cells=body.querySelectorAll('svg rect[fill]');
       cells.forEach(rect=>{const strength=parseFloat(rect.getAttribute('fill-opacity'))||.5;rect.setAttribute('fill',scheme.colors[Math.min(scheme.colors.length-1,Math.floor(strength*scheme.colors.length))])});
@@ -122,7 +127,8 @@
     let rows=seriesRows[0]?.rows||[];if(seriesRows.some(item=>!item.rows.length)){body.innerHTML='<div class="quality-live-empty">当前字段组合暂无统计数据</div>';return true}
     const sortBox=q(base,'[data-quality-axis-sort]'),order=active(sortBox,'排序依据'),rule=active(sortBox,'排序规则');
     const horizontal=q(base,'.quality-chart-switch-row input')?.checked?!type.startsWith('horizontalBar'):type.startsWith('horizontalBar');
-    if(order!=='记录顺序'){const numeric=order==='字段值'||(order==='横轴值'?horizontal:order==='纵轴值'&&!horizontal);rows.sort(numeric?(a,b)=>Number(a.value)-Number(b.value):(a,b)=>String(a.label).localeCompare(String(b.label),'zh-CN',{numeric:true}));if(rule==='倒序')rows.reverse()}
+    if(['pie','donut'].includes(type))window.spcQualityConfigTemplate.sortSectorRows(rows,order,rule,dimension);
+    else if(order!=='记录顺序'){const numeric=order==='字段值'||(order==='横轴值'?horizontal:order==='纵轴值'&&!horizontal);rows.sort(numeric?(a,b)=>Number(a.value)-Number(b.value):(a,b)=>String(a.label).localeCompare(String(b.label),'zh-CN',{numeric:true}));if(rule==='倒序')rows.reverse()}
     rows=rows.slice(0,Math.min(type.startsWith('radar')?8:10,rows.length));
     const detail=s=>bySummary(custom,s),x=detail('横轴'),y=detail('纵轴'),grid=detail('网格线与刻度标记'),axisTitle=detail('轴标题'),series=detail('系列');
     const angleValue=s=>({默认:0,垂直向上:-90,左起斜上:-45,横排:0,左起斜下:45,垂直向下:90})[s]||0;

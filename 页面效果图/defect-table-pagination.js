@@ -62,8 +62,38 @@ document.addEventListener('DOMContentLoaded', () => {
     main.scrollTop += Math.min(distance, delta);
     if (delta > distance) wrap.scrollTop += delta - distance;
   }, {passive:false});
+  const updatePinOffsets = () => {
+    const head = table.tHead.rows[0];
+    const width = element => element?.getBoundingClientRect().width || 0;
+    const selection = width(head.querySelector('.select-cell'));
+    const syncLength = (property, value) => {
+      if (table.style.getPropertyValue(property) !== value + 'px') table.style.setProperty(property,value+'px');
+    };
+    syncLength('--defect-selection-width',selection);
+    syncLength('--defect-template-left',selection+width(head.querySelector('.defect-pin-index')));
+  };
+  const pinnedHeaders = new ResizeObserver(updatePinOffsets);
+  function observePins() {
+    pinnedHeaders.disconnect();
+    table.tHead.rows[0].querySelectorAll('.select-cell,.defect-pin-index').forEach(cell => pinnedHeaders.observe(cell));
+    updatePinOffsets();
+  }
+  new MutationObserver(observePins).observe(table,{subtree:true,childList:true});
+  observePins();
   const style = document.createElement('style');
-  style.textContent = '.defect-stat-table thead th{position:sticky;top:0;z-index:2}';
+  style.textContent = `
+    .table-panel:has(.defect-stat-table),.table-wrap:has(.defect-stat-table){min-width:0;max-width:100%}
+    .table-wrap:has(.defect-stat-table){overflow:auto!important;scrollbar-width:auto}
+    .defect-stat-table{border-collapse:separate!important;border-spacing:0}
+    .defect-stat-table thead th{position:sticky;top:0;z-index:2}
+    .defect-stat-table :is(.select-cell,.defect-pin-index,.defect-pin-template){position:sticky!important;z-index:3;background:#fff}
+    .defect-stat-table thead :is(.select-cell,.defect-pin-index,.defect-pin-template){background:#f7f9fc;z-index:6!important}
+    .defect-stat-table .select-cell,.defect-stat-table tfoot td:first-child{left:0;z-index:4}
+    .defect-stat-table .defect-pin-index{left:var(--defect-selection-width,44px)}
+    .defect-stat-table .defect-pin-template{left:var(--defect-template-left,104px);box-shadow:1px 0 #dce3ec}
+    .defect-stat-table tfoot :is(td:first-child,.defect-pin-template){z-index:5}
+    .proto-dark .defect-stat-table tbody :is(.select-cell,.defect-pin-index,.defect-pin-template){background:#182333!important}
+  `;
   document.head.append(style);
   render();
 });

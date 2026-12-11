@@ -159,54 +159,16 @@
     { key: 'projectName', label: '模板名称', group: '基础信息' },
     { key: 'deviceCount', label: '覆盖设备数', group: '基础信息' },
     { key: 'deviceNames', label: '检测设备SN', group: '基础信息' },
-    { key: 'boardTotal', label: '板卡总数', group: '板卡指标' },
-    { key: 'boardGood', label: '板卡良品数', group: '板卡指标' },
-    { key: 'boardDppm', label: '板卡DPPM', group: '板卡指标' },
-    { key: 'boardYield', label: '板卡良率（%）', group: '板卡指标' },
-    { key: 'boardNg', label: '板卡不良总数', group: '板卡指标' },
-    { key: 'boardNgRate', label: '板卡不良率（%）', group: '板卡指标' },
-    { key: 'boardFalse', label: '板卡误报总数', group: '板卡指标' },
-    { key: 'boardFalseRate', label: '板卡误报率（%）', group: '板卡指标' },
-    { key: 'boardMiss', label: '板卡漏报总数', group: '板卡指标' },
-    { key: 'boardMissRate', label: '板卡漏报率（%）', group: '板卡指标' },
-    { key: 'boardPass', label: '板卡直通总数', group: '板卡指标' },
-    { key: 'boardPassRate', label: '板卡直通率（%）', group: '板卡指标' },
-    { key: 'componentTotal', label: '器件总数', group: '器件指标' },
-    { key: 'componentOk', label: '器件OK总数', group: '器件指标' },
-    { key: 'componentDppm', label: '器件DPPM', group: '器件指标' },
-    { key: 'componentFalseDppm', label: '器件误报DPPM', group: '器件指标' },
-    { key: 'componentOkRate', label: '器件OK率（%）', group: '器件指标' },
-    { key: 'componentNg', label: '器件NG总数', group: '器件指标' },
-    { key: 'componentNgRate', label: '器件NG率（%）', group: '器件指标' },
-    { key: 'componentSpecialNg', label: '特殊缺陷总数', group: '器件指标' },
-    { key: 'componentPass', label: '器件直通总数', group: '器件指标' },
-    { key: 'componentPassRate', label: '器件直通率（%）', group: '器件指标' },
-    { key: 'componentFalse', label: '器件误报数', group: '器件指标' },
-    { key: 'componentSpecialFalse', label: '特殊缺陷误报数', group: '器件指标' },
-    { key: 'componentMiss', label: '器件漏报数', group: '器件指标' },
-    { key: 'componentSpecialMiss', label: '特殊缺陷漏报数', group: '器件指标' }
+    ...window.spcQualityIndicators.project
   ];
   let activeProjectColumns = new Set(projectColumns.map(column => column.key));
-  const specialDeviceColumns = ['componentSpecialNg', 'componentSpecialFalse', 'componentSpecialMiss'];
-  const deviceRateColumns = {
-    componentFalse: { key: 'componentFalseRate', label: '器件误报率（%）', group: '器件指标' },
-    componentMiss: { key: 'componentMissRate', label: '器件漏报率（%）', group: '器件指标' }
-  };
-  const deviceMetricColumns = projectColumns
-    .filter(column => column.group !== '基础信息' && column.key !== 'boardGood' && !specialDeviceColumns.includes(column.key))
-    .flatMap(column => {
-      if (column.key === 'boardYield') return [projectColumns.find(item => item.key === 'boardGood'), column];
-      const rate = deviceRateColumns[column.key];
-      return rate ? [column, rate] : [column];
-    });
-  deviceMetricColumns.push(...specialDeviceColumns.map(key => projectColumns.find(column => column.key === key)));
   const deviceColumns = [
     { key: 'index', label: '序号', group: '基础信息' },
     { key: 'deviceName', label: '设备名称', group: '基础信息' },
     { key: 'deviceSn', label: '设备SN', group: '基础信息' },
     { key: 'deviceLocation', label: '所在位置', group: '基础信息' },
     { key: 'projectCount', label: '检测模板数', group: '基础信息' },
-    ...deviceMetricColumns,
+    ...window.spcQualityIndicators.all,
     { key: 'lastDataTime', label: '最后接收数据时间', group: '基础信息' }
   ];
   const defaultDeviceColumnKeys = ['index', 'deviceName', 'deviceSn', 'deviceLocation', 'projectCount', 'boardTotal', 'boardDppm', 'boardGood', 'boardYield', 'boardFalseRate', 'boardMiss', 'boardMissRate', 'boardPassRate', 'componentDppm', 'componentNgRate', 'lastDataTime'];
@@ -424,7 +386,6 @@
   }
 
   const number = value => Math.round(value).toLocaleString('zh-CN');
-  const pct = value => `${Number(value).toFixed(2)}%`;
 
   function mouthLabel(mouth) {
     return mouth === 'original' ? '机器判定' : mouth === 'second' ? '最终复判' : '一次复判';
@@ -458,12 +419,13 @@
     const componentNg = Math.round(componentTotal * source.componentNgRate / 100);
     const componentFalse = Math.round(componentTotal * source.componentFalseDppm / 1000000);
     const componentMiss = Math.min(componentNg, Math.round(Math.max(3, componentNg * .008)));
-    const machineNg = componentNg + componentFalse - componentMiss;
     const componentPass = Math.round(componentTotal * source.componentPassRate / 100);
-    return {
-      boardTotal: number(sample.boardTotal), boardGood: number(boardGood), boardDppm: number(boardNg / sample.boardTotal * 1000000), boardYield: pct(source.yield), boardNg: number(boardNg), boardNgRate: pct(100 - source.yield), boardFalse: number(boardFalse), boardFalseRate: pct(source.falseRate), boardMiss: number(boardMiss), boardMissRate: pct(sample.boardTotal ? boardMiss / sample.boardTotal * 100 : 0), boardPass: number(boardPass), boardPassRate: pct(source.passRate),
-      componentTotal: number(componentTotal), componentOk: number(componentTotal - componentNg), componentDppm: number(componentNg / componentTotal * 1000000), componentFalseDppm: number(source.componentFalseDppm), componentOkRate: pct(100 - source.componentNgRate), componentNg: number(componentNg), componentNgRate: pct(source.componentNgRate), componentSpecialNg: number(componentNg * .034), componentPass: number(componentPass), componentPassRate: pct(source.componentPassRate), componentFalse: number(componentFalse), componentFalseRate: pct(machineNg ? componentFalse / machineNg * 100 : 0), componentSpecialFalse: number(componentFalse * .031), componentMiss: number(componentMiss), componentMissRate: pct(componentNg ? componentMiss / componentNg * 100 : 0), componentSpecialMiss: number(Math.max(1, componentNg * .001))
-    };
+    return window.spcQualityIndicators.format({
+      boardTotal:sample.boardTotal, boardGood, boardNg, boardFalse, boardMiss, boardPass,
+      componentTotal, componentOk:componentTotal-componentNg, componentNg, componentFalse, componentMiss, componentPass,
+      componentSpecialNg:Math.round(componentNg*.034), componentSpecialFalse:Math.round(componentFalse*.031),
+      componentSpecialMiss:Math.min(componentMiss,Math.round(Math.max(1,componentNg*.001)))
+    });
   }
 
   function columnWidth(key) {
@@ -632,7 +594,7 @@
     const activeColumns = isDevice ? activeDeviceColumns : activeProjectColumns;
     const defaultColumns = isDevice ? new Set(defaultDeviceColumnKeys) : new Set(projectColumns.map(column => column.key));
     const lockedKeys = isDevice ? new Set(['deviceName', 'deviceSn']) : new Set(['projectName']);
-    const groups = ['基础信息', '板卡指标', '器件指标'];
+    const groups = [...new Set(columns.map(column => column.group))];
     const groupHtml = groups.map(group => `<section class="proto-column-group"><h4>${group}</h4><div class="proto-column-grid">${columns.filter(column => column.group === group).map(column => `<label class="proto-column-option" ${lockedKeys.has(column.key) ? `title="${column.label}为必选字段"` : ''}><input type="checkbox" value="${column.key}" ${activeColumns.has(column.key) || lockedKeys.has(column.key) ? 'checked' : ''} ${lockedKeys.has(column.key) ? 'disabled data-column-locked="true"' : ''}><span title="${column.label}">${column.label}${lockedKeys.has(column.key) ? '（必选）' : ''}</span></label>`).join('')}</div></section>`).join('');
     const backdrop = openModal('显示列', `<div class="proto-column-toolbar"><span class="proto-column-note">已选择 <b data-column-count>${activeColumns.size}</b> / ${columns.length} 列</span><div class="proto-column-actions"><button type="button" data-column-action="all">全选</button><button type="button" data-column-action="none">取消全选</button><button type="button" data-column-action="default">恢复默认</button></div></div><div class="proto-column-groups">${groupHtml}</div>`, '应用列设置', modal => {
       const keys = Array.from(new Set([...lockedKeys, ...Array.from(modal.querySelectorAll('.proto-column-option input:checked')).map(input => input.value)]));
@@ -1171,7 +1133,15 @@
   function renderDeviceHeatmap(chart) {
     const cells=deviceHeatmapCells(chart);if(!cells)return false;
     const xs=[...new Set(cells.map(cell=>cell.x))].sort(),ys=[...new Set(cells.map(cell=>cell.y))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
-    const width=680,height=250,left=100,top=14,cw=(width-left-12)/Math.max(1,xs.length),ch=(height-top-30)/Math.max(1,ys.length),max=Math.max(1,...cells.map(cell=>cell.value));
+    const fontSize = Number(chart.dataset.chartFontSize) || 12;
+    const measure = document.createElement('canvas').getContext('2d');
+    measure.font = `${fontSize}px "Microsoft YaHei UI", sans-serif`;
+    const labelWidth = labels => Math.ceil(Math.max(0, ...labels.map(label => measure.measureText(label).width)));
+    const left = Math.max(100, labelWidth(ys) + 16), top = 14, bottom = fontSize + 18;
+    const width = Math.max(680, left + xs.length * (labelWidth(xs) + 12) + 12);
+    const height = Math.max(250, top + ys.length * (fontSize + 10) + bottom);
+    const cw = (width - left - 12) / Math.max(1, xs.length), ch = (height - top - bottom) / Math.max(1, ys.length);
+    const max = Math.max(1, ...cells.map(cell => cell.value));
     const lookup=new Map(cells.map(cell=>[JSON.stringify([cell.x,cell.y]),cell]));
     const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const values=ys.map((yy,r)=>`<text class="device-chart-axis" x="${left-8}" y="${top+(r+.5)*ch+3}" text-anchor="end">${escape(yy)}</text>`+xs.map((xx,c)=>{const cell=lookup.get(JSON.stringify([xx,yy]));return `<rect data-x="${escape(xx)}" data-y="${escape(yy)}"${cell?` data-cell-value="${cell.value}"`:''} x="${left+c*cw+1}" y="${top+r*ch+1}" width="${Math.max(.5,cw-2)}" height="${Math.max(.5,ch-2)}" rx="2" fill="${cell?'#3478f6':'#eef1f5'}" fill-opacity="${cell?(.2+.75*cell.value/max).toFixed(3):1}"><title>${escape(xx)} × ${escape(yy)}：${cell?Number(cell.value.toFixed(2)).toLocaleString():'无数据'}</title></rect>`}).join('')).join('');
@@ -1406,7 +1376,7 @@
     ['boardFalse', '误报数'], ['boardFalseRate', '误报率'], ['boardPass', '直通数'], ['boardPassRate', '直通率'],
     ['componentTotal', '器件检测数'], ['componentDppm', '器件DPPM'], ['componentFalseDppm', '器件误报DPPM'],
     ['componentOk', '器件OK数'], ['componentOkRate', '器件OK率'], ['componentNg', '器件NG数'],
-    ['componentNgRate', '器件NG率'], ['componentSpecialNg', '特殊缺陷总数'],
+    ['componentNgRate', '器件NG率'], ['componentSpecialNg', '特殊缺陷不良数'],
     ['componentPass', '器件直通数'], ['componentPassRate', '器件直通率'], ['componentFalse', '器件误报数'],
     ['componentSpecialFalse', '特殊缺陷误报数'], ['componentMiss', '器件漏报数'], ['componentSpecialMiss', '特殊缺陷漏报数']
   ];
@@ -1419,7 +1389,7 @@
     componentTotal: '器件检测数', componentDppm: '器件不良数 / 器件检测数 × 1,000,000',
     componentFalseDppm: '器件误报数 / 器件检测数 × 1,000,000', componentOk: '器件OK数',
     componentOkRate: '器件OK数 / 器件检测数 × 100%', componentNg: '器件NG数',
-    componentNgRate: '器件NG数 / 器件检测数 × 100%', componentSpecialNg: '特殊缺陷总数',
+    componentNgRate: '器件NG数 / 器件检测数 × 100%', componentSpecialNg: '特殊缺陷不良数',
     componentPass: '器件直通数', componentPassRate: '器件直通数 / 器件检测数 × 100%',
     componentFalse: '器件误报数', componentSpecialFalse: '特殊缺陷误报数',
     componentMiss: '器件漏报数', componentSpecialMiss: '特殊缺陷漏报数'
@@ -1670,6 +1640,7 @@
     typeSelect.value = kind;
     renderQualityChartTypePicker(drawer,kind);
     configureHeatmapFields(drawer, kind, chart);
+    window.spcQualityConfigTemplate?.syncAxisSort(drawer,kind);
     const dimensionHeading = drawer.querySelector('[data-quality-dimension-heading]');
     const measureHeading = drawer.querySelector('[data-quality-measure-heading]');
     const pie = kind === 'pie' || kind === 'donut';
@@ -1729,7 +1700,21 @@
     chart.dataset.originalDimension ||= chart.dataset.dimension;
     chart.dataset.originalMeasure ||= chart.dataset.measure;
     drawer.querySelector('[data-quality-config="dimension"]').value = chart.dataset.dimension;
-    drawer.querySelector('[data-quality-config="measure"]').value = chart.dataset.measure;
+    const measureSelect = drawer.querySelector('[data-quality-config="measure"]');
+    if (document.body.dataset.page === 'device-quality') {
+      const indicators = window.spcQualityIndicators;
+      const measures = [...indicators.all.map(column => column.label), '平均检测耗时'];
+      chart.dataset.measureOptions = JSON.stringify(measures);
+      measureSelect.replaceChildren(...measures.map(label => new Option(label)));
+      chart.dataset.measure = indicators.normalize(chart.dataset.measure);
+      chart.dataset.originalMeasure = indicators.normalize(chart.dataset.originalMeasure);
+    }
+    measureSelect.value = chart.dataset.measure;
+    const fontSizeField = [...drawer.querySelectorAll('[data-chart-panel="custom"] .quality-config-field')]
+      .find(field => field.firstElementChild?.textContent.trim() === '字号');
+    const fontSizeSelect = fontSizeField?.querySelector('select');
+    const savedFontSize = chart.dataset.chartFontSize || chart.style.getPropertyValue('--spc-chart-font-size').trim().replace(/px$/, '');
+    if (fontSizeSelect) fontSizeSelect.value = savedFontSize || '12';
     window.spcRenderChartMeasureControls?.(drawer, chart);
   }
 
@@ -2724,7 +2709,7 @@
     control.setAttribute('role', 'button');
     control.tabIndex = 0;
     control.dataset.label = label;
-    if (label === '时间范围') {
+    if (label === '时间范围' || control.hasAttribute('data-local-date')) {
       const openTimeRange = () => {
         closePopover();
         const rect = control.getBoundingClientRect();
@@ -2743,7 +2728,7 @@
           if (!nextStart || !nextEnd || nextStart > nextEnd) { toast('请选择有效的开始和结束时间', 'error'); return; }
           control.dataset.start = nextStart;
           control.dataset.end = nextEnd;
-          const format = value => value.replace('T', ' ');
+          const format = value => control.hasAttribute('data-local-date') ? value.slice(0,10) : value.replace('T', ' ');
           control.innerHTML = `<span aria-hidden="true">▣</span><span>${format(nextStart)}</span><span class="placeholder">至</span><span>${format(nextEnd)}</span>`;
           closePopover();
           toast('时间范围已更新，精确到分钟', 'info');
@@ -3258,7 +3243,7 @@
         return;
       }
       const target = event.target.closest('button,a');
-      if (!target || target.closest('.proto-modal')) return;
+      if (!target || target.closest('.proto-modal,[data-quality-axis-sort]')) return;
       if (target.dataset && target.dataset.protoAction) {
         event.preventDefault();
         handleManagementAction(target.dataset.protoAction, target);

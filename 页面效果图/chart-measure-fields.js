@@ -3,7 +3,7 @@
   const measuresFor=chart=>{try{const list=JSON.parse(chart?.dataset.measureOptions||'null');if(Array.isArray(list)&&list.length)return list}catch{}return measures};
   const calculations=[['sum','求和'],['max','最大值'],['min','最小值'],['avg','平均值']];
   const selectedChart=()=>document.querySelector('[data-custom-chart].is-editor-selected');
-  const settingsFor=(chart,legacy)=>{const options=measuresFor(chart);try{const saved=JSON.parse(chart?.dataset.measureSettings||'null');if(saved&&['count','value'].includes(saved.mode)&&Array.isArray(saved.fields))return {mode:saved.mode,fields:saved.fields.filter(row=>options.includes(row.name)).map(row=>({name:row.name,calc:calculations.some(([key])=>key===row.calc)?row.calc:'sum'}))}}catch{}return {mode:'value',fields:[{name:options.includes(legacy)?legacy:options[0],calc:'sum'}]}};
+  const settingsFor=(chart,legacy)=>{const options=measuresFor(chart);try{const saved=JSON.parse(chart?.dataset.measureSettings||'null');if(saved&&['count','value'].includes(saved.mode)&&Array.isArray(saved.fields))return {mode:saved.mode,fields:saved.fields.map(row=>({...row,name:options.includes(row.name)?row.name:window.spcQualityIndicators?.normalize(row.name)??row.name})).filter(row=>options.includes(row.name)).map(row=>({name:row.name,calc:calculations.some(([key])=>key===row.calc)?row.calc:'sum'}))}}catch{}return {mode:'value',fields:[{name:options.includes(legacy)?legacy:options[0],calc:'sum'}]}};
   function render(drawer,chart=selectedChart()){
     const original=drawer?.querySelector('[data-quality-config="measure"]');if(!original||!chart)return;
     original.hidden=true;original.style.display='none';

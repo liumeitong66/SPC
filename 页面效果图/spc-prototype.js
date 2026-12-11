@@ -81,7 +81,7 @@
     .quality-bars{width:100%;height:100%;min-width:0;justify-content:center;overflow:hidden;padding-top:0}.quality-bar{width:100%;min-width:0;grid-template-columns:minmax(56px,88px) minmax(0,1fr) 54px}.quality-bar>span,.quality-bar>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quality-bar>b{text-align:right}.quality-bar-track{width:100%;min-width:0}body[data-page="device-quality"] .quality-mouth-toolbar{min-height:58px;padding:10px 16px;background:#fff;border:1px solid #dce3ec;border-radius:8px;display:flex;align-items:center;gap:16px;flex:0 0 auto}body[data-page="device-quality"] .quality-mouth-label{color:#59687b;font-size:12px;font-weight:650}body[data-page="device-quality"] .quality-mouth-toolbar .seg{cursor:pointer}body[data-page="device-quality"] .quality-mouth-toolbar .seg:focus-visible{outline:2px solid #3478f6;outline-offset:1px}body[data-page="device-quality"] .quality-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}body[data-page="device-quality"] .quality-filter{min-height:76px;flex:0 0 auto}body[data-page="device-quality"] .table-panel{flex:1;min-height:250px}body[data-page="device-quality"] .device-select-cell{width:44px;min-width:44px;text-align:center!important;position:sticky!important;left:0!important;z-index:6!important;background:#fff}body[data-page="device-quality"] th.device-select-cell{background:#f7f9fc}body[data-page="device-quality"] .device-row-check,body[data-page="device-quality"] .device-select-all{width:15px;height:15px;accent-color:#3478f6;cursor:pointer}body[data-page="device-quality"] .device-export:disabled{background:#f5f7fa;border-color:#d7dee8;color:#a2adba;cursor:not-allowed}@media(max-width:1400px){body[data-page="device-quality"] .quality-metrics{grid-template-columns:repeat(3,minmax(0,1fr));height:154px}}@media(max-width:700px){body[data-page="device-quality"] .quality-mouth-toolbar{align-items:flex-start;flex-direction:column;gap:7px}body[data-page="device-quality"] .quality-filter{align-content:flex-start!important;height:auto!important;max-height:240px;overflow:auto}body[data-page="device-quality"] .quality-filter .field{width:100%!important;flex-basis:auto!important}body[data-page="device-quality"] .quality-filter .filter-actions{width:100%;margin-left:0;justify-content:flex-end}}
     .device-project-value{display:inline-flex;max-width:100%;align-items:center;gap:5px;color:#334155;cursor:help;outline:0}.device-project-value-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.device-project-value-count{flex:0 0 auto;color:#2468e8;font-size:12px}.device-project-value:focus-visible{outline:2px solid #3478f6;outline-offset:2px;border-radius:2px}.proto-device-project-tooltip{position:fixed;z-index:120;width:max-content;min-width:280px;max-width:min(520px,calc(100vw - 24px));max-height:min(360px,calc(100vh - 24px));overflow:auto;padding:12px 14px;border:1px solid #d7e0eb;border-radius:7px;background:#17233a;color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.24);font-size:12px;line-height:1.55;pointer-events:none}.proto-device-project-tooltip b{display:block;margin-bottom:7px;color:#dceaff;font-size:12px}.proto-device-project-tooltip span{display:block;max-width:490px;overflow-wrap:anywhere}.proto-device-project-tooltip span+span{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.12)}
     .proto-page-ellipsis{width:32px;height:32px;display:grid;place-items:center;color:#718095}.proto-time-field{width:310px!important;flex:0 0 310px!important;min-width:0!important}.proto-time-field .control{min-width:0!important;overflow:hidden!important;font-variant-numeric:tabular-nums;white-space:nowrap}.proto-time-field .control span{flex:0 0 auto}.chev{font-size:0!important;width:14px;height:14px;min-width:14px;margin-left:auto;position:relative;flex:0 0 14px}.chev:before{content:"";position:absolute;width:6px;height:6px;border-right:1.5px solid #718095;border-bottom:1.5px solid #718095;transform:rotate(45deg);top:2px;left:3px}.proto-history-title{padding:7px 10px 5px;color:#7a8798;font-size:11px}.proto-history-option{justify-content:flex-start}.proto-history-option:before{content:"";width:13px;height:13px;border:1.5px solid #8492a6;border-radius:50%;margin-right:8px}.proto-top-icon svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.proto-top-option{gap:9px}.proto-top-option svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
-    .select-cell{width:44px!important;min-width:44px!important;max-width:44px!important;text-align:center!important;padding:0!important}.select-row-check,.select-all-check{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:#3478f6;cursor:pointer}.select-export:disabled{background:#f5f7fa!important;border-color:#d7dee8!important;color:#a2adba!important;cursor:not-allowed!important}.select-export-table th.select-cell{background:#f7f9fc!important}.select-export-table td.select-cell{background:#fff!important}.data-table [data-column-key="projectUuid"]{display:none!important}
+    .select-cell{width:44px!important;min-width:44px!important;max-width:44px!important;text-align:center!important;padding:0!important}.select-row-check,.select-all-check{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:#3478f6;cursor:pointer}[data-project-export]:enabled{cursor:pointer}.select-export:disabled,[data-project-export]:disabled{background:#f5f7fa!important;border-color:#d7dee8!important;color:#a2adba!important;cursor:not-allowed!important}.select-export-table th.select-cell{background:#f7f9fc!important}.select-export-table td.select-cell{background:#fff!important}.data-table [data-column-key="projectUuid"]{display:none!important}
     body[data-page="board-query"] .records .tablebox{overflow:auto!important;position:relative}.board-query-table{width:100%!important;min-width:1474px!important;table-layout:fixed}.board-query-table th,.board-query-table td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}.board-query-table th:nth-child(1),.board-query-table td:nth-child(1){position:sticky;left:0;z-index:7;background:#fff}.board-query-table th:nth-child(2),.board-query-table td:nth-child(2){position:sticky;left:44px;z-index:7;background:#fff}.board-query-table th:nth-child(3),.board-query-table td:nth-child(3){position:sticky;left:104px;z-index:7;background:#fff;box-shadow:4px 0 8px rgba(32,54,82,.08)}.board-query-table th:nth-child(-n+3){background:#f7f9fc}.proto-column-resizer{position:absolute;right:-4px;top:0;width:8px;height:100%;cursor:col-resize;z-index:9}.proto-column-resizer:hover,.proto-column-resizer.dragging{background:rgba(52,120,246,.2)}.status-switch{height:28px;min-width:58px;padding:0 10px;border:1px solid #b9d7c6;border-radius:4px;background:#f2fbf6;color:#168150;cursor:pointer}.status-switch.off{border-color:#d7dee8;background:#f7f9fc;color:#718095}.op-link{border:0;background:transparent;color:#2468e8;padding:0 4px;cursor:pointer}.op-link.danger{color:#df4b4b}.op-link:disabled{color:#aab4c1;cursor:not-allowed}.proto-dark{background:#0f1724!important;color:#dbe5f2}.proto-dark .app,.proto-dark main,.proto-dark .main{background:#0f1724!important}.proto-dark .topbar,.proto-dark .top,.proto-dark .panel,.proto-dark .filters,.proto-dark .quality-tabs,.proto-dark .quality-metrics,.proto-dark .quality-chart,.proto-dark .comparison-summary,.proto-dark .summary,.proto-dark .records,.proto-dark .project-mouth-toolbar,.proto-dark .metric-group{background:#172235!important;border-color:#2c3b50!important}.proto-dark .metric-group-title{background:#1c2a3d!important;border-color:#2c3b50!important;color:#dbe5f2!important}.proto-dark .top-title h1,.proto-dark .title h1,.proto-dark .panel-title,.proto-dark .quality-guide h3,.proto-dark .quality-metric .metric-value,.proto-dark th,.proto-dark td,.proto-dark label{color:#dbe5f2!important}.proto-dark .control,.proto-dark button,.proto-dark select,.proto-dark input,.proto-dark .proto-popover{background:#1c2a3d!important;color:#dbe5f2!important;border-color:#3a4a60!important}.proto-dark .data-table th,.proto-dark .table th{background:#1c2a3d!important}.proto-dark .data-table td,.proto-dark .table td{background:#172235!important;border-color:#27364a!important}.proto-dark .quality-bar-track{background:#2a3a4e}.proto-dark .gridline{stroke:#314157}.proto-dark .scope,.proto-dark .scope-line,.proto-dark .fresh,.proto-dark .panel-sub,.proto-dark .metric-label,.proto-dark .metric-foot{color:#9cacc0!important}
     @media(max-width:1400px){.proto-time-field{width:285px!important;flex-basis:285px!important}.proto-time-field .control{font-size:12px!important;padding:0 8px!important;gap:4px!important}}
     @keyframes proto-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}@keyframes proto-fade{from{opacity:0}to{opacity:1}}@keyframes proto-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes proto-slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}@keyframes proto-spin{to{transform:rotate(360deg)}}@keyframes proto-flash{0%,100%{background:transparent}35%{background:#edf4ff}}
@@ -129,43 +129,19 @@
   const projectColumns = [
     { key: 'index', label: '序号', group: '基础信息' },
     { key: 'projectName', label: '模板名称', group: '基础信息' },
+    { key: 'preview', label: '预览', group: '基础信息' },
     { key: 'deviceCount', label: '覆盖设备数', group: '基础信息' },
     { key: 'deviceNames', label: '设备SN', group: '基础信息' },
-    { key: 'boardTotal', label: '板卡总数', group: '板卡指标' },
-    { key: 'boardGood', label: '板卡良品数', group: '板卡指标' },
-    { key: 'boardDppm', label: '板卡DPPM', group: '板卡指标' },
-    { key: 'boardYield', label: '板卡良率（%）', group: '板卡指标' },
-    { key: 'boardNg', label: '板卡不良总数', group: '板卡指标' },
-    { key: 'boardNgRate', label: '板卡不良率（%）', group: '板卡指标' },
-    { key: 'boardFalse', label: '板卡误报总数', group: '板卡指标' },
-    { key: 'boardFalseRate', label: '板卡误报率（%）', group: '板卡指标' },
-    { key: 'boardMiss', label: '板卡漏报总数', group: '板卡指标' },
-    { key: 'boardMissRate', label: '板卡漏报率（%）', group: '板卡指标' },
-    { key: 'boardPass', label: '板卡直通总数', group: '板卡指标' },
-    { key: 'boardPassRate', label: '板卡直通率（%）', group: '板卡指标' },
-    { key: 'componentTotal', label: '器件总数', group: '器件指标' },
-    { key: 'componentOk', label: '器件OK总数', group: '器件指标' },
-    { key: 'componentDppm', label: '器件DPPM', group: '器件指标' },
-    { key: 'componentFalseDppm', label: '器件误报DPPM', group: '器件指标' },
-    { key: 'componentOkRate', label: '器件OK率（%）', group: '器件指标' },
-    { key: 'componentNg', label: '器件NG总数', group: '器件指标' },
-    { key: 'componentNgRate', label: '器件NG率（%）', group: '器件指标' },
-    { key: 'componentSpecialNg', label: '特殊缺陷总数', group: '器件指标' },
-    { key: 'componentPass', label: '器件直通总数', group: '器件指标' },
-    { key: 'componentPassRate', label: '器件直通率（%）', group: '器件指标' },
-    { key: 'componentFalse', label: '器件误报数', group: '器件指标' },
-    { key: 'componentSpecialFalse', label: '特殊缺陷误报数', group: '器件指标' },
-    { key: 'componentMiss', label: '器件漏报数', group: '器件指标' },
-    { key: 'componentSpecialMiss', label: '特殊缺陷漏报数', group: '器件指标' }
+    ...window.spcQualityIndicators.project
   ];
-  const defaultProjectColumnKeys = ['index', 'projectName', 'deviceCount', 'deviceNames', 'boardTotal', 'boardGood', 'boardYield', 'componentTotal', 'componentOkRate'];
+  const defaultProjectColumnKeys = ['index', 'projectName', 'preview', 'deviceCount', 'deviceNames', 'boardTotal', 'boardGood', 'boardYield', 'componentTotal', 'componentOkRate'];
   let activeProjectColumns = new Set(defaultProjectColumnKeys);
   const deviceColumns = [
     { key: 'index', label: '序号', group: '基础信息' },
     { key: 'deviceName', label: '设备名称', group: '基础信息' },
     { key: 'deviceSn', label: '设备SN', group: '基础信息' },
     { key: 'projectCount', label: '检测模板数', group: '基础信息' },
-    ...projectColumns.filter(column => column.group !== '基础信息').map(column => column.key === 'boardGood' ? { ...column, label: '板卡良品总数' } : column),
+    ...window.spcQualityIndicators.all,
     { key: 'lastDataTime', label: '最后数据时间', group: '基础信息' }
   ];
   const defaultDeviceColumnKeys = ['index', 'deviceName', 'deviceSn', 'projectCount', 'boardTotal', 'boardYield', 'boardDppm', 'boardFalseRate', 'boardMiss', 'boardMissRate', 'boardPassRate', 'componentDppm', 'componentNgRate', 'lastDataTime'];
@@ -300,7 +276,6 @@
   }
 
   const number = value => Math.round(value).toLocaleString('zh-CN');
-  const pct = value => `${Number(value).toFixed(2)}%`;
 
   function mouthLabel(mouth) {
     return mouth === 'original' ? '机器判定' : mouth === 'second' ? '最终复判' : '一次复判';
@@ -330,15 +305,18 @@
     const boardPass = Math.round(sample.boardTotal * source.passRate / 100);
     const componentNg = Math.round(componentTotal * source.componentNgRate / 100);
     const componentFalse = Math.round(componentTotal * source.componentFalseDppm / 1000000);
+    const componentMiss = Math.min(componentNg, Math.round(Math.max(3, componentNg * .008)));
     const componentPass = Math.round(componentTotal * source.componentPassRate / 100);
-    return {
-      boardTotal: number(sample.boardTotal), boardGood: number(boardGood), boardDppm: number(boardNg / sample.boardTotal * 1000000), boardYield: pct(source.yield), boardNg: number(boardNg), boardNgRate: pct(100 - source.yield), boardFalse: number(boardFalse), boardFalseRate: pct(source.falseRate), boardMiss: number(boardMiss), boardMissRate: pct(sample.boardTotal ? boardMiss / sample.boardTotal * 100 : 0), boardPass: number(boardPass), boardPassRate: pct(source.passRate),
-      componentTotal: number(componentTotal), componentOk: number(componentTotal - componentNg), componentDppm: number(componentNg / componentTotal * 1000000), componentFalseDppm: number(source.componentFalseDppm), componentOkRate: pct(100 - source.componentNgRate), componentNg: number(componentNg), componentNgRate: pct(source.componentNgRate), componentSpecialNg: number(componentNg * .034), componentPass: number(componentPass), componentPassRate: pct(source.componentPassRate), componentFalse: number(componentFalse), componentSpecialFalse: number(componentFalse * .031), componentMiss: number(Math.max(3, componentNg * .008)), componentSpecialMiss: number(Math.max(1, componentNg * .001))
-    };
+    return window.spcQualityIndicators.format({
+      boardTotal:sample.boardTotal, boardGood, boardNg, boardFalse, boardMiss, boardPass,
+      componentTotal, componentOk:componentTotal-componentNg, componentNg, componentFalse, componentMiss, componentPass,
+      componentSpecialNg:Math.round(componentNg*.034), componentSpecialFalse:Math.round(componentFalse*.031),
+      componentSpecialMiss:Math.min(componentMiss,Math.round(Math.max(1,componentNg*.001)))
+    });
   }
 
   function columnWidth(key) {
-    const widths = { index: 60, projectName: 170, projectUuid: 240, projectNames: 210, projectUuids: 290, deviceCount: 110, deviceNames: 330, deviceName: 140, deviceSn: 150, projectCount: 110, lastDataTime: 170, componentSpecialNg: 190, componentSpecialFalse: 210, componentSpecialMiss: 210 };
+    const widths = { index: 60, projectName: 170, preview: 84, projectUuid: 240, projectNames: 210, projectUuids: 290, deviceCount: 110, deviceNames: 330, deviceName: 140, deviceSn: 150, projectCount: 110, lastDataTime: 170, componentSpecialNg: 190, componentSpecialFalse: 210, componentSpecialMiss: 210 };
     return widths[key] || (key.includes('Rate') ? 140 : 130);
   }
 
@@ -357,6 +335,7 @@
       const numeric = column.group === '基础信息' ? '' : 'num';
       if (selectable && column.key === 'projectNames') return `<td data-column-key="projectNames">${deviceProjectValueMarkup(row.projectNames, '全部模板名称')}</td>`;
       if (column.key === 'projectName') return `<td data-column-key="projectName"><a href="#" class="project-link" data-project-uuid="${row.projectUuid}">${row.projectName}</a></td>`;
+      if (column.key === 'preview') return `<td data-column-key="preview"><button type="button" class="spc-template-thumb" data-template-preview="${row.projectName}" aria-label="预览 ${row.projectName}"><img src="demo-insp_rgb.jpg" alt="" loading="lazy"></button></td>`;
       if (column.key === 'deviceNames') return `<td data-column-key="deviceNames" class="device-sn-list" title="${row.deviceNames || ''}">${row.deviceNames || '—'}</td>`;
        if (column.key === 'deviceName') return `<td data-column-key="deviceName"><a href="${document.body.dataset.page === 'device-quality' ? '09A-设备检测数据.html?device=' + encodeURIComponent(row.deviceName) + '&mouth=' + encodeURIComponent(currentMouth) : '#'}" class="device-link" data-device-name="${row.deviceName}" title="查看设备检测数据">${row.deviceName}</a></td>`;
       return `<td data-column-key="${column.key}" class="${numeric}${column.key === 'projectUuid' ? ' uuid' : ''}">${row[column.key] ?? '—'}</td>`;
@@ -468,7 +447,7 @@
       return sum + (parseInt(col && col.style.width, 10) || 120);
     }, 0);
     const containerWidth = table.closest('.table-scroll')?.clientWidth || 0;
-    table.style.width = table.matches('[data-project-table]') ? `${Math.max(totalWidth, 520)}px` : totalWidth > containerWidth ? `${Math.max(totalWidth, 520)}px` : '100%';
+    table.style.width = totalWidth > containerWidth ? `${Math.max(totalWidth, 520)}px` : '100%';
     let stickyLeft = selectionWidth;
     columns.slice(0, stickyCount).forEach(column => {
       if (!visible.has(column.key)) return;
@@ -481,7 +460,7 @@
 
   function applyProjectColumns(keys) {
     const table = document.querySelector('[data-project-table]');
-    applyColumns(table, projectColumns, keys, 3);
+    applyColumns(table, projectColumns, keys, 2);
     activeProjectColumns = new Set(keys);
   }
 
@@ -497,7 +476,7 @@
     const activeColumns = isDevice ? activeDeviceColumns : activeProjectColumns;
     const defaultColumns = new Set(isDevice ? defaultDeviceColumnKeys : defaultProjectColumnKeys);
     const lockedKeys = isDevice ? new Set(['deviceName']) : new Set(['projectName']);
-    const groups = ['基础信息', '板卡指标', '器件指标'];
+    const groups = [...new Set(columns.map(column => column.group))];
     const groupHtml = groups.map(group => `<section class="proto-column-group"><h4>${group}</h4><div class="proto-column-grid">${columns.filter(column => column.group === group).map(column => `<label class="proto-column-option" ${lockedKeys.has(column.key) ? `title="${column.label}为必选字段"` : ''}><input type="checkbox" value="${column.key}" ${activeColumns.has(column.key) || lockedKeys.has(column.key) ? 'checked' : ''} ${lockedKeys.has(column.key) ? 'disabled data-column-locked="true"' : ''}><span title="${column.label}">${column.label}${lockedKeys.has(column.key) ? '（必选）' : ''}</span></label>`).join('')}</div></section>`).join('');
     const backdrop = openModal('显示列', `<div class="proto-column-toolbar"><span class="proto-column-note">已选择 <b data-column-count>${activeColumns.size}</b> / ${columns.length} 列</span><div class="proto-column-actions"><button type="button" data-column-action="all">全选</button><button type="button" data-column-action="none">取消全选</button><button type="button" data-column-action="default">恢复默认</button></div></div><div class="proto-column-groups">${groupHtml}</div>`, '应用列设置', modal => {
       const keys = Array.from(new Set([...lockedKeys, ...Array.from(modal.querySelectorAll('.proto-column-option input:checked')).map(input => input.value)]));
@@ -524,7 +503,7 @@
   function openGenericColumnManager(source) {
     const table = source?.closest('.table-panel,.records,.detail-panel,.component-panel')?.querySelector('table') || document.querySelector('.records table');
     if (!table || !table.tHead) return;
-    const headers = Array.from(table.tHead.rows[0].cells).map((cell, index) => ({ index, label: getText(cell) })).filter(column => column.index > 0 && column.label);
+    const headers = Array.from(table.tHead.rows[0].cells).map((cell, index) => ({ index, label: getText(cell).replace(/[⇅↑↓]$/, '').trim() })).filter(column => column.index > 0 && column.label);
     const active = new Set(headers.filter(column => getComputedStyle(table.tHead.rows[0].cells[column.index]).display !== 'none').map(column => String(column.index)));
     const page = document.body.dataset.page;
     const lockedIndexes = new Set(headers.filter(column => {
@@ -537,8 +516,9 @@
       const selected = new Set(Array.from(modal.querySelectorAll('.proto-column-option input:checked')).map(input => Number(input.value)));
       lockedIndexes.forEach(index => selected.add(index));
       if (!selected.size) { toast('请至少保留一个显示字段', 'error'); return false; }
-      Array.from(table.rows).forEach(row => Array.from(row.cells).forEach((cell, index) => { if (index > 0) cell.style.display = selected.has(index) ? '' : 'none'; }));
+      Array.from(table.rows).filter(row => !table.matches('.defect-stat-table') || row.parentElement !== table.tFoot).forEach(row => Array.from(row.cells).forEach((cell, index) => { if (index > 0) cell.style.display = selected.has(index) ? '' : 'none'; }));
       Array.from(table.querySelectorAll('colgroup col')).forEach((column, index) => { if (index > 0) column.style.display = selected.has(index) ? '' : 'none'; });
+      table._spcVisibleColumns = new Set(headers.filter(column=>selected.has(column.index)).map(column=>column.label));
       table._syncPinnedColumns?.();
       toast(`显示列已更新，当前显示 ${selected.size} 列`);
     });
@@ -689,7 +669,8 @@
   }
 
   function projectTrendDataset(mode = currentProjectTrendMode) {
-    const data = mode === 'month' ? {
+    const monthly = mode === 'month' || mode === 'quarter';
+    const data = monthly ? {
         labels: ['03月', '04月', '05月', '06月', '07月', '08月'],
         original: [91.2, 91.8, 92.1, 91.7, 92.4, 92.8],
         review: [97.2, 97.6, 97.9, 97.5, 98.1, 98.4],
@@ -700,30 +681,58 @@
       review: [97.4, 97.8, 97.2, 98.0, 97.6, 98.2, 98.5],
       second: [98.2, 98.5, 98.1, 98.7, 98.4, 98.9, 99.1]
     };
-    if (!currentProjectTrendRange) return data;
     const indices = data.labels.map((label,index) => {
-      const date = mode === 'month' ? `2026-${label.slice(0,2)}` : `2026-${label}`;
+      if (!currentProjectTrendRange) return index;
+      const date = monthly ? `2026-${label.slice(0,2)}` : `2026-${label}`;
       const start = currentProjectTrendRange.start.slice(0,date.length), end = currentProjectTrendRange.end.slice(0,date.length);
       return date >= start && date <= end ? index : -1;
     }).filter(index => index >= 0);
-    return Object.fromEntries(Object.entries(data).map(([key,values]) => [key,indices.map(index => values[index])]));
+    if (mode !== 'quarter') {
+      return Object.fromEntries(Object.entries(data).map(([key,values]) => [key,indices.map(index => values[index])]));
+    }
+    const quarters = new Map();
+    for (const index of indices) {
+      const quarter = Math.ceil(parseInt(data.labels[index], 10) / 3);
+      if (!quarters.has(quarter)) quarters.set(quarter, []);
+      quarters.get(quarter).push(index);
+    }
+    // The demo has monthly percentages without sample sizes, so each available month has equal weight.
+    const average = values => [...quarters.values()].map(months =>
+      months.reduce((sum, index) => sum + values[index], 0) / months.length
+    );
+    return {
+      labels: [...quarters.keys()].map(quarter => `2026年第${quarter}季度`),
+      original: average(data.original),
+      review: average(data.review),
+      second: average(data.second)
+    };
   }
 
   function projectTrendMarkup(mode = currentProjectTrendMode) {
     const data = projectTrendDataset(mode);
     const width = 860;
+    const legendWidth = 128;
     const height = 220;
     const margin = { top: 18, right: 18, bottom: 34, left: 44 };
     const plotWidth = width - margin.left - margin.right;
     const plotHeight = height - margin.top - margin.bottom;
-    const x = index => margin.left + (plotWidth / Math.max(1, data.labels.length - 1)) * index;
+    const x = index => mode === 'quarter'
+      ? margin.left + (index + 0.5) * plotWidth / data.labels.length
+      : margin.left + index * plotWidth / Math.max(1, data.labels.length - 1);
     const y = value => margin.top + (100 - value) / 12 * plotHeight;
     const ticks = [88, 91, 94, 97, 100];
     const grid = ticks.map(value => `<line class="gridline" x1="${margin.left}" y1="${y(value)}" x2="${width - margin.right}" y2="${y(value)}"/><text class="axis" x="${margin.left - 8}" y="${y(value) + 3}" text-anchor="end">${value}%</text>`).join('');
     const path = values => values.map((value, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)} ${y(value).toFixed(1)}`).join(' ');
     const dots = (values, className, label) => values.map((value, index) => `<circle class="dot ${className}" cx="${x(index).toFixed(1)}" cy="${y(value).toFixed(1)}" r="3"><title>${data.labels[index]} ${label}：${value.toFixed(2)}%</title></circle>`).join('');
     const labels = data.labels.map((label, index) => `<text class="axis" x="${x(index).toFixed(1)}" y="${height - 10}" text-anchor="middle">${label}</text>`).join('');
-    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${mode === 'day' ? '按天最近7天' : '按月最近6个月'}质量趋势">${grid}<path class="line-original" d="${path(data.original)}"/><path class="line-review" d="${path(data.review)}"/><path class="line-second" d="${path(data.second)}"/>${dots(data.original, 'trend-original-dot', '机器判定')}${dots(data.review, 'trend-review-dot', '一次复判')}${dots(data.second, 'trend-second-dot', '最终复判')}${labels}</svg>`;
+    const series = currentMouth;
+    const label = mouthLabel(series);
+    const values = data[series];
+    const periodLabel = { day: '按天最近7天', month: '按月最近6个月', quarter: '按季度' }[mode];
+    const legendX = margin.left + plotWidth + 24;
+    const legendY = margin.top + plotHeight / 2;
+    const legend = `<g data-project-trend-legend transform="translate(${legendX} ${legendY})"><path class="line-${series}" d="M0 0H24"/><text x="33" y="0" dominant-baseline="central" fill="currentColor" font-size="18">${label}</text></g>`;
+    return `<svg viewBox="0 0 ${width + legendWidth} ${height}" role="img" aria-label="${periodLabel}${label}质量趋势">${legend}${grid}<path class="line-${series}" d="${path(values)}"/>${dots(values, 'trend-' + series + '-dot', label)}${labels}</svg>`;
   }
 
   function renderProjectTrend(mode = currentProjectTrendMode) {
@@ -736,7 +745,7 @@
       button.setAttribute('aria-selected', String(active));
     });
     const range = panel.querySelector('[data-project-trend-range]');
-    if (range) range.classList.toggle('is-hidden', mode === 'month');
+    if (range) range.classList.toggle('is-hidden', mode !== 'day');
     const chart = panel.querySelector('[data-project-trend-chart]');
     if (chart) chart.innerHTML = projectTrendMarkup(mode);
   }
@@ -809,15 +818,14 @@
     const boardMetrics = document.querySelectorAll('[data-metric-group="board"] .metric');
     const componentMetrics = document.querySelectorAll('[data-metric-group="component"] .metric');
     const summary = summarizeProjectMetrics(sourceProjects, mouth);
-    const isMachineMouth = mouth === 'original';
     setMetric(boardMetrics[0], 'PCB 检测数', `${number(summary.boardTotal)}<small>块</small>`);
-    setMetric(boardMetrics[1], isMachineMouth ? '板卡直通率 ⓘ' : '板卡误报率 ⓘ', `${(isMachineMouth ? summary.boardPassRate : summary.boardFalseRate).toFixed(2)}<small>%</small>`);
+    setMetric(boardMetrics[1], '板卡直通率 ⓘ', `${summary.boardPassRate.toFixed(2)}<small>%</small>`);
     setMetric(boardMetrics[2], '板卡不良率 ⓘ', `${summary.boardNgRate.toFixed(2)}<small>%</small>`);
-    setMetric(boardMetrics[3], '板卡不良数 ⓘ', `${number(summary.boardNg)}<small>块</small>`);
+    setMetric(boardMetrics[3], '板卡误报率 ⓘ', summary.boardFalseRate.toFixed(2) + "<small>%</small>");
     setMetric(componentMetrics[0], '器件检测数', `${number(summary.componentTotal)}<small>个</small>`);
-    setMetric(componentMetrics[1], isMachineMouth ? '器件直通率 ⓘ' : '器件误报率 ⓘ', `${(isMachineMouth ? summary.componentPassRate : summary.componentFalseRate).toFixed(2)}<small>%</small>`);
+    setMetric(componentMetrics[1], '器件直通率 ⓘ', `${summary.componentPassRate.toFixed(2)}<small>%</small>`);
     setMetric(componentMetrics[2], '器件不良率 ⓘ', `${summary.componentNgRate.toFixed(2)}<small>%</small>`);
-    setMetric(componentMetrics[3], '器件不良数 ⓘ', `${number(summary.componentNg)}<small>个</small>`);
+    setMetric(componentMetrics[3], '器件误报率 ⓘ', summary.componentFalseRate.toFixed(2) + "<small>%</small>");
     const panelSub = document.querySelector('.table-panel .panel-sub');
     if (panelSub) panelSub.textContent = `共 ${sourceProjects.length} 个项目`;
     if (selectedDevice) {
@@ -825,11 +833,7 @@
       const target = valueSpan(deviceControl);
       if (target) target.textContent = selectedDevice;
     }
-    const legend = document.querySelector('.legend');
-    if (legend) legend.innerHTML = [['original', '机器判定', '#8ba3c7'], ['review', '一次复判', '#9bb0ce'], ['second', '最终复判', '#36a878']].map(([key, label, color]) => `<span><i style="background:${key === mouth ? '#3478f6' : color}"></i>${label}</span>`).join('');
-    document.querySelectorAll('.line-original').forEach(line => { line.style.stroke = mouth === 'original' ? '#3478f6' : '#8ba3c7'; line.style.strokeWidth = mouth === 'original' ? '2.5' : '2'; });
-    document.querySelectorAll('.line-review').forEach(line => { line.style.stroke = mouth === 'review' ? '#3478f6' : '#9bb0ce'; line.style.strokeWidth = mouth === 'review' ? '2.5' : '2'; });
-    document.querySelectorAll('.line-second').forEach(line => { line.style.stroke = mouth === 'second' ? '#3478f6' : '#9fb5a6'; line.style.strokeWidth = mouth === 'second' ? '2.5' : '2'; });
+    renderProjectTrend();
     renderProjectComparison(currentComparisonType);
   }
 
@@ -932,9 +936,10 @@
     const selected = visibleChecks.filter(check => check.checked).length;
     selectAll.checked = visibleChecks.length > 0 && selected === visibleChecks.length;
     selectAll.indeterminate = selected > 0 && selected < visibleChecks.length;
-    exportButton.disabled = selected === 0;
-    const label = ['defect-analysis-machine','false-analysis'].includes(document.body.dataset.page) ? '导出所选器件' : '导出所选';
-    exportButton.textContent = selected ? `${label}（${selected}）` : label;
+    const componentExport = exportButton.matches('[data-component-export]');
+    exportButton.disabled = selected === 0 && !(componentExport && document.querySelector('[data-defect-tree] .tree-check:checked'));
+    const label = document.body.dataset.page === 'false-analysis' ? '导出所选器件' : '导出所选';
+    exportButton.textContent = selected && !componentExport ? `${label}（${selected}）` : label;
   }
 
   function prepareSelectableRows(table) {
@@ -955,12 +960,14 @@
     table.classList.add('select-export-table');
     exportButton.classList.add('select-export');
     exportButton.dataset.selectExport = 'true';
-    if (['defect-analysis-machine','false-analysis'].includes(document.body.dataset.page)) {
+    if (document.body.dataset.page === 'defect-analysis-machine') {
+      exportButton.textContent = '导出所选';
+    } else if (document.body.dataset.page === 'false-analysis') {
       const leafButton = exportButton.closest('.export-actions')?.querySelector('[data-export-leaf]');
       if (leafButton) leafButton.after(exportButton);
     }
     exportButton.disabled = true;
-    exportButton.textContent = ['defect-analysis-machine','false-analysis'].includes(document.body.dataset.page) ? '导出所选器件' : '导出所选';
+    exportButton.textContent = document.body.dataset.page === 'false-analysis' ? '导出所选器件' : '导出所选';
     table._selectExportButton = exportButton;
 
     const boardTable = table.classList.contains('board-query-table');
@@ -1004,7 +1011,7 @@
   function enhanceSelectableExports(root = document) {
     root.querySelectorAll('button').forEach(button => {
       if (button.matches('.device-export,[data-select-export]')) return;
-      if (!/^(导出报表|导出明细|导出设备明细|导出监控记录|导出该页报表)$/.test(getText(button))) return;
+      if (!button.matches('[data-component-export]') && !/^(导出报表|导出明细|导出设备明细|导出监控记录|导出该页报表)$/.test(getText(button))) return;
       const panel = button.closest('.table-panel,.records,.detail-panel,.component-panel');
       const table = panel && panel.querySelector('table');
       if (table) enhanceSelectableTable(table, button);
@@ -1565,6 +1572,9 @@
     const rows = Array.from(table.tBodies[0].rows).filter(row => !row.classList.contains('proto-empty'));
     const filters = [];
     let deviceNameFilter = '';
+    const templateField = document.querySelector('.field:has([data-template-picker]:not([hidden]))');
+    const templates = window.spcTemplatePicker?.read(templateField) || [];
+    const templateColumn = [...(table.tHead?.rows[0]?.cells || [])].findIndex(cell => getText(cell) === '模板名称');
     let dateRange = null;
     document.querySelectorAll('.field').forEach(field => {
       const label = getText(field.querySelector('label'));
@@ -1597,7 +1607,9 @@
       const detectedAt = (row.textContent.match(/\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}/) || [])[0];
       const matchesDate = !dateRange || (!!detectedAt && detectedAt >= dateRange[0] && detectedAt <= dateRange[1]);
       const matchesDeviceName = !deviceNameFilter || (deviceNameColumnIndex >= 0 && normalize(row.cells[deviceNameColumnIndex]?.textContent).includes(deviceNameFilter));
-      const match = matchesDate && matchesDeviceName && filters.every(value => Array.isArray(value) ? value.some(item => content.includes(item)) : content.includes(value));
+      const matchesTemplate = !templates.length || (templateColumn >= 0 &&
+        window.spcTemplatePicker.matches(templates,row.cells[templateColumn]?.textContent));
+      const match = matchesTemplate && matchesDate && matchesDeviceName && filters.every(value => Array.isArray(value) ? value.some(item => content.includes(item)) : content.includes(value));
       row.style.display = match ? '' : 'none';
       if (match) visible += 1;
     });
@@ -1635,7 +1647,7 @@
     const selectedRows = Array.from(table.querySelectorAll('tbody tr')).filter(row => getComputedStyle(row).display !== 'none' && row.querySelector('.device-row-check:checked,.select-row-check:checked'));
     if (selectionExport && !selectedRows.length) { toast('请先选择需要导出的记录', 'info'); return; }
     const rows = selectionExport ? [table.tHead.rows[0], ...selectedRows] : Array.from(table.rows).filter(row => getComputedStyle(row).display !== 'none');
-    const csv = rows.map(row => Array.from(row.cells).filter(cell => !cell.classList.contains('device-select-cell') && !cell.classList.contains('select-cell') && getComputedStyle(cell).display !== 'none').map(cell => `"${cell.innerText.replace(/"/g, '""').trim()}"`).join(',')).join('\n');
+    const csv = rows.map(row => Array.from(row.cells).filter(cell => !cell.classList.contains('device-select-cell') && !cell.classList.contains('select-cell') && !cell.hasAttribute('data-preview-column') && getComputedStyle(cell).display !== 'none').map(cell => `"${cell.innerText.replace(/"/g, '""').trim()}"`).join(',')).join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -1988,7 +2000,7 @@
         return;
       }
       const target = event.target.closest('button,a');
-      if (!target || target.closest('.proto-modal')) return;
+      if (!target || target.closest('.proto-modal,.selected-export-dialog,[data-quality-axis-sort]')) return;
       if (target.dataset && target.dataset.protoAction) {
         event.preventDefault();
         handleManagementAction(target.dataset.protoAction, target);

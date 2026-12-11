@@ -5,7 +5,7 @@
   const isTime = value => /时间|日期/.test(value || '');
   const read = element => {
     const saved = element?.dataset.timeGrain || localStorage.getItem(key(element));
-    return saved === 'month' ? 'month' : 'day';
+    return saved === 'month' || saved === 'quarter' ? saved : 'day';
   };
   function apply(element, grain) {
     if (!element) return;
@@ -49,6 +49,12 @@
     field.hidden = !visible;
     field.style.display = visible ? '' : 'none';
     const select = field.querySelector('select');
+    const quarter = select.querySelector('option[value="quarter"]');
+    if (element.matches('[data-project-trend]')) {
+      if (!quarter) select.add(new Option('按季度', 'quarter'));
+    } else {
+      quarter?.remove();
+    }
     select.value = read(element);
     select.onchange = () => apply(element, select.value);
     if (visible && element.dataset.timeGrain) updateHeader(element);
@@ -64,7 +70,7 @@
       const dimension = root?.querySelector('[data-quality-config="dimension"]')?.value;
       const heatmapX = root?.querySelector('[data-heatmap="x"]')?.value;
       if (element && value && (isTime(dimension) || isTime(heatmapX))) apply(element, value === '月' ? 'month' : value === '周' ? 'week' : value === '天' ? 'day' : value);
-      else if (element && !isTime(dimension) && !isTime(heatmapX)) { delete element.dataset.timeGrain; try { localStorage.removeItem(key(element)); } catch {} updateHeader(element); }
+      else if (element && !isTime(dimension) && !isTime(heatmapX)) { if (element.dataset.timeGrain === 'quarter') apply(element, 'day'); delete element.dataset.timeGrain; try { localStorage.removeItem(key(element)); } catch {} updateHeader(element); }
     }
     schedule();
   }, true);

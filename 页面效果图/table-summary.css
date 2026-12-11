@@ -1,0 +1,14 @@
+.spc-summary-panel{display:flex!important;flex-direction:column!important;flex:1 0 320px!important;height:auto!important}
+.spc-summary-panel .pager{margin-top:auto;flex-shrink:0}
+.spc-summary-panel .table-wrap{display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
+.spc-summary-panel .table-scroll,.spc-summary-panel .pcb-table-scroll{flex:1 1 auto;overflow:auto;min-height:0}
+.spc-summary-panel .defect-stat-table{flex:none}
+.spc-summary-panel tfoot td{position:sticky;bottom:0;background:#f5f7fa!important;border-top:1px solid #dce3ec;font-weight:650;z-index:2}
+.proto-dark .spc-summary-panel tfoot td{background:#1c2a3d!important}
+.spc-summary-panel [data-project-table]{min-width:100%}
+.spc-summary-panel [data-project-table] tfoot td{left:var(--summary-sticky-left,auto);box-shadow:none;z-index:2}
+.spc-summary-panel [data-project-table] tfoot td:first-child,
+.spc-summary-panel [data-project-table] tfoot td.summary-template{z-index:3}
+.spc-summary-panel [data-project-table] tfoot td.summary-template{box-shadow:1px 0 0 #dce3ec}
+body[data-page="project-detail"] .spc-summary-panel .pcb-table tfoot td:first-child{left:0;z-index:3;box-shadow:1px 0 0 #dce3ec}
+body[data-page="project-detail"] .spc-summary-panel .pcb-table tfoot td:not(:first-child,:last-child){left:auto;box-shadow:none}

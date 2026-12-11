@@ -11,6 +11,71 @@
 .quality-chart-type-tile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
 .quality-live-svg{width:100%;height:100%;min-height:180px;display:block;overflow:visible}
 .quality-chart-body:has(.quality-live-svg){padding:12px 14px;min-height:180px}
+
+[data-custom-chart] :is(.spc-chart-scroll-viewport,.device-yield-chart,.export-chart-body) {
+  min-width: 0;
+  min-height: 0 !important;
+  overflow: auto !important;
+  justify-content: safe center !important;
+  align-items: safe center !important;
+  justify-items: start !important;
+  pointer-events: auto;
+}
+[data-custom-chart] svg.spc-fixed-chart-plot {
+  display: block;
+  flex: none !important;
+  width: var(--spc-plot-width) !important;
+  height: var(--spc-plot-height) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin-inline: auto;
+}
+[data-custom-chart] svg.spc-fixed-chart-plot text,
+[data-custom-chart] :is(.project-series-legend,.runtime-chart-legend,.phead .legend,.panel-head .legend,
+    .alert-rule-legend,.device-pie-legend,.device-legend-item span,.device-legend-item b,
+    .device-yield-name,.device-yield-value,.export-bar-label,.export-bar-value,.chart-legend .legend-item) {
+  font-size: var(--spc-chart-font-size, 12px) !important;
+}
+[data-custom-chart] .device-distribution-body:has(.spc-fixed-chart-plot) .device-volume-pane {
+  min-width: calc(190px + 11em);
+  font-size: var(--spc-chart-font-size, 12px);
+}
+[data-custom-chart] .device-yield-row {
+  min-width: 22em;
+  min-height: 1.5em;
+  height: auto;
+  flex-basis: auto;
+  grid-template-columns: minmax(6em, max-content) minmax(4em, 1fr) minmax(5em, max-content);
+  font-size: var(--spc-chart-font-size, 12px);
+}
+[data-custom-chart] .export-chart-body > :is(.pie-layout,.export-bar-list) {
+  min-width: 25em;
+  min-height: max-content;
+  height: auto;
+  font-size: var(--spc-chart-font-size, 12px);
+}
+[data-custom-chart] .alert-rule-legend {
+  min-width: 13em !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+[data-custom-chart] .project-series-content:has(.spc-fixed-chart-plot) {
+  width: max-content;
+  height: auto;
+  min-width: 100%;
+  justify-content: center;
+}
+[data-custom-chart] .project-series-content .spc-fixed-chart-plot { margin: 0; }
+[data-custom-chart] .project-series-content .project-series-legend {
+  max-width: 190px;
+  max-height: none;
+}
+[data-custom-chart] .comparison-chart-scroll-content:has(.spc-fixed-chart-plot) {
+  height: auto;
+  min-height: 0;
+}
 .quality-live-empty{height:100%;min-height:180px;display:grid;place-items:center;color:#718095;font-size:12px}
 .quality-config-drawer .quality-source-trigger{cursor:pointer;gap:12px}
 .quality-config-drawer .quality-source-trigger [data-theme-trigger-swatches]{flex:1;min-width:0}

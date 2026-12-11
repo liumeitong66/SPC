@@ -1,0 +1,31 @@
+.sidebar{width:232px!important;min-width:232px!important;display:flex!important;flex-direction:column!important;height:100dvh!important;background:#1e2c42!important}.new-brand{min-height:72px;display:flex;align-items:center;gap:12px;padding:0 20px;color:#fff;font-size:20px;font-weight:700;border-bottom:1px solid #ffffff12}.new-brand i{font-style:normal;background:#3478f6;border-radius:8px;padding:3px 7px;font-size:25px}.new-collapse{align-self:flex-end;background:none;border:0;color:#93aac2;font-size:22px;padding:8px 18px;cursor:pointer}.new-nav{flex:1;overflow:auto;padding:0 12px}.new-group{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:#a9bed3;padding:16px 8px;font:600 15px Microsoft YaHei;cursor:pointer}.new-link{display:flex;gap:15px;align-items:center;padding:13px 12px 13px 28px;border-radius:4px;text-decoration:none;color:#b8c9db;font-size:15px;font-weight:600}.new-link>span[aria-hidden="true"]{flex:0 0 20px;color:#8da6be}.new-link:hover,.new-link.selected{background:#142238;color:#fff}.new-account{position:relative;margin:12px}.new-user{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:5px;background:#293a52;color:#cad7e6;text-align:left;cursor:pointer}.new-user div{flex:1}.new-user small{display:block;color:#91a6bd;margin-top:3px}.new-user>span{border-radius:50%;background:#354c66;padding:8px}.new-pop{position:absolute;bottom:65px;left:0;right:0;background:#fff;color:#8293a7;border:1px solid #ccd6e2;padding:16px;border-radius:6px;font-size:13px;box-shadow:0 4px 16px #0002}.new-pop b{float:right;color:#334155}.new-pop hr{border:0;border-top:1px solid #edf0f5;margin:28px 0 12px}.new-pop a{display:block;color:#52657d;text-decoration:none;padding:8px 0}.account-entry{display:none!important}.sidebar.new-fold{width:70px!important;min-width:70px!important}.new-fold .new-nav,.new-fold .new-account{display:none}.new-fold .new-brand{font-size:0;padding:14px}@media(max-width:700px){.sidebar{width:170px!important;min-width:170px!important}.new-brand{font-size:16px;padding:10px}.new-link{font-size:13px;padding-left:10px}.new-nav{padding:0 6px}}
+.new-link svg,.new-group svg,.new-collapse svg,.new-user svg{width:20px;height:20px;display:block;flex-shrink:0}.new-group span svg{width:16px;height:16px}.new-group[aria-expanded=false]>span:last-child{transform:rotate(-90deg)}.sidebar.new-fold .new-brand{overflow:hidden}.new-brand i svg{width:26px;height:26px}.new-brand i{display:flex}.new-link>span[aria-hidden="true"]{display:flex}.new-group[aria-expanded=false]+div{display:none}.new-account [hidden]{display:none!important}.new-group{align-items:center;justify-content:flex-start;gap:10px}
+.new-group .new-group-label{flex:1;text-align:left;transform:none}
+.new-group .new-group-icon{display:flex}
+.new-group .new-group-icon svg{width:18px;height:18px}
+.new-sidebar.new-fold .new-nav{display:block;padding:0 8px}
+.new-sidebar.new-fold .new-group,.new-sidebar.new-fold .new-link{justify-content:center;padding:10px;gap:0}
+.new-sidebar.new-fold :is(.new-group-label,.new-link-label,.new-group>span:last-child){display:none}
+.new-sidebar.new-fold .new-collapse svg{transform:rotate(180deg)}
+
+.new-sidebar :is(.new-group,.new-link,.new-user){
+  font-family:var(--spc-ui-font,"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif);
+  line-height:20px;
+}
+.new-sidebar .new-group{font-size:13px;font-weight:600}
+.new-sidebar .new-link{font-size:14px;font-weight:500;min-height:42px;padding-block:10px}
+.new-sidebar .new-link.selected{font-weight:650}
+.new-sidebar :is(.new-link-label,.new-group-label){white-space:nowrap;color:inherit;font:inherit}
+.new-sidebar .new-user small{font-size:11px;line-height:16px}
+.sidebar.new-sidebar {
+  --spc-sidebar-width:232px;
+  width:var(--spc-sidebar-width)!important;
+  min-width:var(--spc-sidebar-width)!important;
+  max-width:var(--spc-sidebar-width)!important;
+  flex:0 0 var(--spc-sidebar-width)!important;
+  transition:width .18s ease,min-width .18s ease,max-width .18s ease,flex-basis .18s ease;
+}
+@media(max-width:700px){.sidebar.new-sidebar{--spc-sidebar-width:170px}}
+.sidebar.new-sidebar.new-fold{--spc-sidebar-width:70px}
+.sidebar.new-sidebar.new-fold .new-collapse{align-self:center;padding-inline:10px}
+@media(prefers-reduced-motion:reduce){.sidebar.new-sidebar{transition:none}}

@@ -1,0 +1,334 @@
+/* Shared light theme for the SPC prototypes and their embedded reports. */
+:root {
+  --spc-theme-primary: #165dff;
+  --spc-theme-bg: #f2f3f5;
+  --spc-theme-ink: #1d2129;
+  --spc-theme-text: #4e5969;
+  --spc-theme-muted: #6b7785;
+  --spc-theme-line: #e5e6eb;
+  --spc-theme-control-line: #c9cdd4;
+  --spc-theme-selection: #e8f3ff;
+}
+
+html:not([data-theme="dark"]) body:not(.proto-dark) {
+  --primary: var(--spc-theme-primary);
+  --primary-dark: #0e42d2;
+  --blue: var(--primary);
+  --bg: var(--spc-theme-bg);
+  --surface: #fff;
+  --ink: var(--spc-theme-ink);
+  --body: var(--spc-theme-text);
+  --muted: var(--spc-theme-muted);
+  --line: var(--spc-theme-line);
+  --success: #008f26;
+  --danger: #cb2634;
+  --warning: #a84c00;
+  --theme-control-line: var(--spc-theme-control-line);
+  --theme-hover: #4080ff;
+  --theme-blue-tint: var(--spc-theme-selection);
+  --theme-disabled-blue: #94bfff;
+  --theme-radius: 4px;
+  --theme-float-shadow: 0 6px 20px rgb(29 33 41 / 12%);
+  --spc-ui-primary: var(--primary);
+}
+
+html:not([data-theme="dark"]) body:not(.proto-dark) {
+  background-color: var(--bg);
+  color: var(--body);
+  & .sidebar.new-sidebar {
+    background: var(--surface) !important; /* Match the existing sidebar background override. */
+    border-inline-end: 1px solid var(--line);
+    color: var(--body);
+  }
+  & .new-brand { color: var(--ink); border-color: var(--line); }
+  & .new-brand i { background: var(--theme-blue-tint); color: var(--primary); }
+  & :is(.new-collapse, .new-group, .new-link, .new-user) { color: var(--body); }
+  & .new-user { background: var(--bg); }
+  & .new-user small { color: var(--body); }
+  & .new-user > span { background: var(--theme-blue-tint); color: var(--primary); }
+  & .new-link > span[aria-hidden="true"] { color: inherit; }
+  & :is(.new-collapse, .new-group, .new-link, .new-user):hover { background: var(--bg); color: var(--ink); }
+  & .new-link.selected { background: var(--theme-blue-tint); color: var(--primary); }
+  & :is(.topbar, .app > .top, .titlebar) { background: var(--surface); border-color: var(--line); }
+  & :is(.topbar, .app > .top, .titlebar) h1 { color: var(--ink); font-weight: 600; }
+  & .account-avatar { background: var(--theme-blue-tint); color: var(--primary); }
+  & :is(.account-copy small, .account-chevron, .fresh, .project-mouth-label, .proto-global-fresh) { color: var(--muted); }
+  & :is(.fresh-dot, .proto-global-fresh i) { background: var(--success); box-shadow: none; }
+
+  & :is(.project-mouth-toolbar, .page-visual-region, .metric-group, .filters, .panel, .page-global-mouth-toolbar,
+       .local-panel, .center-panel, .export-workspace, .dimension-tabs, .form-section, .rule-builder,
+       .home-list-pane, .home-preview-pane, .library-info-card, .request-list, .request-detail, .workflow-editor) {
+    background: var(--surface);
+    border-color: var(--line);
+    border-radius: var(--theme-radius);
+    box-shadow: none;
+  }
+  & :is(.panel-head, .phead, .page-visual-head, .pager, .panel-footer, .form-actions, .local-table-heading) { border-color: var(--line); }
+  & .page-visual-body { background: #f7f8fa; border-radius: 0 0 var(--theme-radius) var(--theme-radius); }
+  & .page-visual-head > .page-time-filter.filters { height: auto !important; background: transparent; }
+  & .metric-group:has(> .spc-original-metric-row) { border-radius: var(--theme-radius) !important; }
+  & :is(.panel-title, .phead-title, .metric-value, .page-visual-head > b) { color: var(--ink); font-weight: 600; }
+  & :is(.metric-label, .metric-foot, .panel-sub, .legend, .pager) { color: var(--muted); }
+  & .metric-value { font-variant-numeric: tabular-nums; }
+  & .metric + .metric::before { background: var(--line); }
+
+  & :is(.btn, .icon-btn, .proto-primary, .proto-secondary, .proto-popover-foot button, .spc-template-dialog button:not(.spc-template-thumb)) {
+    border-color: var(--theme-control-line);
+    border-radius: var(--theme-radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  & :is(.btn, .icon-btn, .proto-secondary, .proto-popover-foot button, .spc-template-dialog button:not(.spc-template-thumb)):not(:disabled):hover {
+    background: var(--theme-blue-tint);
+    border-color: var(--theme-disabled-blue);
+    color: var(--primary);
+  }
+  & :is(button.btn.primary, .proto-primary, .proto-popover-foot .primary, .spc-template-dialog .spc-template-primary) {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+  & :is(button.btn.primary, .proto-primary, .proto-popover-foot .primary, .spc-template-dialog .spc-template-primary):not(:disabled):hover {
+    background: var(--theme-hover);
+    border-color: var(--theme-hover);
+    color: #fff;
+  }
+  & :is(button.btn.primary, .proto-primary, .proto-popover-foot .primary, .spc-template-dialog .spc-template-primary):not(:disabled):active {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+  }
+  & :is(.btn, .icon-btn, .proto-secondary, .proto-popover-foot button, .spc-template-dialog button):disabled {
+    background: var(--bg);
+    border-color: var(--line);
+    color: var(--muted);
+    opacity: 1;
+    cursor: default;
+  }
+  & :is(button.btn.primary, .proto-primary, .proto-popover-foot .primary, .spc-template-dialog .spc-template-primary):disabled {
+    background: var(--theme-disabled-blue);
+    border-color: var(--theme-disabled-blue);
+    color: #fff;
+    opacity: 1;
+    cursor: default;
+  }
+  & :is(.link-btn, .project-link, .proto-column-actions button) { color: var(--primary); }
+  & :is(.link-btn, .proto-column-actions button):hover { background: var(--theme-blue-tint); border-radius: var(--theme-radius); }
+  & :is(button, a, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  & :is(.control, .spc-select-trigger, .spc-template-trigger, .page-time-preset, .header-mouth-field select,
+       .page-time-filter input, .trend-date-range input,
+       .comparison-panel .comparison-date-range input, .comparison-panel .chart-period-select,
+       .proto-field :is(input, select), .proto-time-grid input, .proto-page-size, .proto-page-jump input,
+       .selected-export-path input, .spc-template-query :is(input, select)) {
+    border-color: var(--theme-control-line);
+    border-radius: var(--theme-radius);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  & :is(.control, .spc-select-trigger, .spc-template-trigger, .chart-period-select, .proto-field input, .proto-time-grid input):hover { border-color: var(--theme-hover); }
+  & :is(.control, .spc-select-trigger, .spc-template-trigger, .chart-period-select):focus-within { border-color: var(--primary); }
+  & :is(.control, .spc-template-date-range) input:focus-visible { outline: none; }
+  & :is(.control .muted, .chev, .history-title, .history-empty, .proto-search::placeholder) { color: var(--muted); }
+  & :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--primary); }
+
+  & :is(.segmented, .comparison-switch, .chart-period-picker) {
+    border-color: var(--line);
+    border-radius: var(--theme-radius);
+    background: var(--bg);
+  }
+  & :is(.seg, .comparison-tab, .chart-period) { color: var(--body); }
+  & :is(.seg, .comparison-tab, .chart-period):hover { color: var(--primary); }
+  & :is(.seg.active, .comparison-tab.is-active, .chart-period.is-active) {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgb(29 33 41 / 12%);
+  }
+  & :is(.axis, .comparison-axis, .comparison-label) { fill: var(--muted); }
+  & :is(.axis, .comparison-axis, .comparison-label, .comparison-value) { font-size: 11px; }
+  & :is(.gridline, .comparison-grid) { stroke: var(--line); }
+  & :is(.line-review, .dot, .project-trend-chart .trend-review-dot) { stroke: var(--primary); }
+  & :is(.comparison-bar, .bar-main) { fill: var(--primary); }
+  & .comparison-bar:hover { fill: var(--theme-hover); }
+
+  & .data-table th { background: var(--bg); color: var(--ink); border-color: var(--line); }
+  & .data-table td { color: var(--body); border-color: var(--line); }
+  & .data-table tbody tr:hover td { background: #f7f8fa; }
+  & .data-table tbody tr:has(input:checked) td { background: var(--theme-blue-tint); }
+  & .data-table :is(th, td):nth-child(3) { box-shadow: 1px 0 0 var(--line); }
+  & .data-table :is(.project-name, .project-link, .device-link) { color: var(--primary); }
+  & :is(.page.active, .proto-page-number.on) { background: var(--theme-blue-tint); color: var(--primary); }
+  & :is(.proto-page-number, .proto-page-nav):not(:disabled):hover { background: var(--bg); color: var(--primary); }
+
+  & :is(dialog, .history-menu, .new-pop, .spc-select-menu, .chart-scope-combo-menu, .proto-popover,
+       .proto-time-popover, .proto-modal, .proto-toast, .spc-chart-tooltip, .pc-modal-card, .quality-config-drawer,
+       .metric-card-editor, .metric-scope-dialog, .quality-component-picker, .quality-conditions-popover,
+       .spc-color-popover, .rule-more-menu, .runtime-status-menu, .chart-copy-menu, .modal-card) {
+    background: var(--surface);
+    border-color: var(--line);
+    border-radius: var(--theme-radius);
+    color: var(--ink);
+    box-shadow: var(--theme-float-shadow);
+  }
+  & :is(.proto-modal-head, .proto-modal-foot, .selected-export-dialog nav, .proto-column-toolbar, .spc-select-menu header,
+       .quality-config-drawer-head, .quality-config-drawer-foot, .pc-modal-head, .pc-modal-foot) { border-color: var(--line); }
+  & :is(.proto-modal-head h3, .spc-template-dialog h2) { color: var(--ink); }
+  & :is(.history-option, .proto-option, .spc-select-option, .new-pop button):hover { background: var(--bg); color: var(--ink); }
+  & .history-field .history-menu { border-color: var(--line) !important; border-radius: var(--theme-radius) !important; box-shadow: var(--theme-float-shadow) !important; }
+  & .history-field .history-option { color: var(--body) !important; }
+  & .history-field .history-option:is(:hover, :focus) { background: var(--theme-blue-tint) !important; color: var(--primary) !important; }
+  & :is(.proto-option[aria-selected="true"], .spc-select-option[aria-selected="true"], .spc-select-option.is-selected, .proto-column-option:has(input:checked)) {
+    background: var(--theme-blue-tint);
+    color: var(--primary);
+  }
+  & .spc-template-dialog {
+    --template-bg: var(--surface);
+    --template-text: var(--ink);
+    --template-muted: var(--muted);
+    --template-border: var(--line);
+    --template-subtle: var(--bg);
+  }
+  & dialog::backdrop { background: rgb(29 33 41 / 45%); }
+  & .proto-toast::before { background: var(--success); }
+  & .proto-toast.info::before { background: var(--primary); }
+  & .proto-toast.error::before { background: var(--danger); }
+
+  /* Controls in management forms, read-only views and configuration drawers. */
+  & :is(.iconbtn, .action-btn, .rule-add, .quality-page-edit-button, .page-btn) {
+    border-color: var(--theme-control-line);
+    border-radius: var(--theme-radius);
+  }
+  & :is(.main, .panel, .local-panel, .form-section, .quality-config-drawer, .proto-modal, .pc-modal-card, .dialog, .popover)
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]), select, textarea):not(.proto-search) {
+    border-color: var(--theme-control-line);
+    border-radius: var(--theme-radius);
+    color: var(--ink);
+  }
+  & :is(.form-field, .rule-line, .log-filters, .detail-filters, .stats-filters, .local-filters, .quality-config-drawer, .dialog, .popover)
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]), select, textarea) {
+    background-color: var(--surface);
+  }
+  & :is(input, select, textarea):disabled { cursor: default; }
+  & :is(.btn--primary, button.primary:not(.seg), .dialog__footer .btn--primary) {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  & :is(.btn--primary, button.primary:not(.seg), .dialog__footer .btn--primary):not(:disabled):hover {
+    background: var(--theme-hover);
+    border-color: var(--theme-hover);
+    color: #fff;
+  }
+  & :is(.btn--primary, button.primary:not(.seg), .dialog__footer .btn--primary):disabled {
+    background: var(--theme-disabled-blue);
+    border-color: var(--theme-disabled-blue);
+    color: #fff;
+  }
+  & :is(.btn--danger, .btn.danger) { background: #f53f3f; border-color: #f53f3f; color: #fff; }
+  & :is(.btn--danger, .btn.danger):not(:disabled):hover { background: #cb2634; border-color: #cb2634; color: #fff; }
+  & :is(.btn--danger, .btn.danger):disabled { background: #fbaca3; border-color: #fbaca3; color: #fff; }
+  & :is(.dimension-tab.on, .center-tab.active, .center-tab.on, .quality-tab.on, .tab.active, .tab.on,
+       .tab[aria-selected="true"], .page-btn.active, .page[aria-current="page"], .spc-template-dialog [aria-current="page"],
+       .tree-type.on, .tree-position.on, .org-tree-row.selected) {
+    background-color: var(--theme-blue-tint);
+    color: var(--primary);
+  }
+  & :is(.dimension-tab.on, .center-tab.active, .center-tab.on, .quality-tab.on, .tab[aria-selected="true"]) {
+    border-bottom-color: var(--primary);
+  }
+
+  /* Detail views and operational tables use the same surfaces as the overview. */
+  & :is(.main, .local-workspace) { background-color: var(--bg); }
+  & :is(.record-content, .detail-summary, .detail-section, .sn-card, .query, .metric-card,
+       .device-overview, .exception-panel, .control-table-card, .request-card, .workflow-card) {
+    background-color: var(--surface);
+    border-color: var(--line);
+    border-radius: var(--theme-radius);
+  }
+  & :is(.project-context, .rule-builder-head, .stats-filters, .log-filters, .detail-filters, .local-filters,
+       .control-panel-head, .dialog__header, .dialog__footer, .popover-head) { border-color: var(--line); }
+  & :is(.table, .data-table, .component-table, .dtable, .pcb-table, .defect-stat-table, .runtime-detail-table,
+       .local-panel table, .tablebox table, .spc-template-table-wrap table) th {
+    background-color: var(--bg);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  & :is(.table, .component-table, .dtable, .pcb-table, .defect-stat-table, .runtime-detail-table,
+       .local-panel table, .tablebox table, .spc-template-table-wrap table) td { border-color: var(--line); }
+  & :is(.table, .component-table, .dtable, .pcb-table, .defect-stat-table, .runtime-detail-table, .local-panel table)
+    tbody tr:hover > td { background-color: #f7f8fa; }
+  & :is(.pcb-view-link, .device-link, .detail-link, .quality-filter-link, .rule-name) { color: var(--primary); }
+  & :is(.dialog, .popover, .context-menu, .query-pop, .spc-template-viewer, .runtime-device-config-modal) {
+    background-color: var(--surface);
+    border-color: var(--line);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-float-shadow);
+  }
+  & :is(.proto-backdrop, .dialog-backdrop, .pc-modal-backdrop) { background-color: rgb(29 33 41 / 45%); }
+  & :is(.form-error, .status--rejected, .status--failed) { color: var(--danger); }
+  & .status--pending { color: var(--warning); }
+  & .status--approved { color: var(--success); }
+}
+
+/* The permission and role entry points embed the component-library prototype. */
+html:not([data-theme="dark"]) body[data-spc-surface="component-library"]:not(.proto-dark) {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--theme-hover);
+  --color-primary-soft: var(--theme-blue-tint);
+  --color-text: var(--ink);
+  --color-text-2: var(--body);
+  --color-muted: var(--muted);
+  --color-border: var(--theme-control-line);
+  --color-border-soft: var(--line);
+  --color-surface-2: var(--bg);
+  --color-selected: var(--theme-blue-tint);
+  --color-overlay: rgb(29 33 41 / 45%);
+  --radius-sm: var(--theme-radius);
+  --radius-md: var(--theme-radius);
+  --shadow-popover: var(--theme-float-shadow);
+
+  & .nav-rail { background-color: var(--primary); }
+  & .titlebar { border-top-color: var(--primary); }
+}
+
+@media (max-width: 700px) {
+  body[data-mouth-page="project"] {
+    & .sidebar.new-sidebar { --spc-sidebar-width: 64px; }
+    & .sidebar.new-sidebar .new-brand { font-size: 0; gap: 0; justify-content: center; padding-inline: 0; }
+    & .new-sidebar :is(.new-group, .new-link, .new-user) { position: relative; justify-content: center; padding-inline: 0; }
+    & .new-sidebar :is(.new-link-label, .new-group-label, .new-user > div) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    & .new-sidebar :is(.new-group > span:last-child, .new-user > svg) { display: none; }
+    & .new-sidebar .new-pop { left: 100%; right: auto; width: 190px; z-index: 30; }
+    & .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+    & .top-title { flex-wrap: wrap; }
+    & .topbar .proto-global-fresh { order: 1; width: 100%; height: auto; margin: 0; white-space: normal; }
+    & .app > main { height: auto; flex: 1; padding: 12px; }
+    & .page-visual-head .field.time .control { overflow: hidden; }
+    & .page-visual-head :is(.control, .page-time-preset) { max-width: 100%; }
+    /* The editor normalizes original cards to fixed desktop widths and heights. */
+    & .metric-group:has(> .spc-original-metric-row) { height: auto !important; min-height: 0 !important; }
+    & :is(.metrics, .spc-original-metric-row.spc-independent-metrics) {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      height: auto !important;
+    }
+    & .spc-original-metric-row > .spc-independent-metric {
+      width: auto !important;
+      padding-inline: 10px !important;
+    }
+    & .metric:nth-child(odd)::before { display: none; }
+    & .metric:nth-child(n + 3) { box-shadow: inset 0 1px var(--line); }
+    & .metric-label { white-space: normal; }
+    & .metric-value { font-size: clamp(16px, 4vw, 22px); }
+    & .metric-value small { font-size: 12px; }
+  }
+}

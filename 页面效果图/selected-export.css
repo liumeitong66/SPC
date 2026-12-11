@@ -1,0 +1,29 @@
+.selected-export-dialog{width:min(480px,calc(100vw - 32px));padding:22px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:#334155}
+.selected-export-dialog::backdrop{background:#14223870}
+.selected-export-dialog header,.selected-export-dialog footer,.selected-export-dialog nav,.selected-export-path>div{display:flex;align-items:center;gap:8px}
+.selected-export-dialog header{justify-content:space-between;font-size:18px}
+.selected-export-dialog footer{justify-content:flex-end;margin-top:16px}
+.selected-export-dialog nav{border-bottom:1px solid #dce3ec;margin:10px 0 16px}
+.selected-export-dialog nav button{padding:10px 12px;background:transparent;border:0;border-bottom:2px solid transparent;color:inherit;cursor:pointer}
+.selected-export-dialog nav button,.selected-export-path input{font-size:10pt}
+.selected-export-dialog nav button[aria-pressed=true]{color:#165dff;border-bottom-color:#165dff}
+.selected-export-dialog section label{display:block;margin:0 0 12px}
+.selected-export-dialog section p{color:inherit;opacity:.8}
+.selected-export-path>label{display:block;font-weight:650;margin:16px 0 8px}
+.selected-export-path input{flex:1;min-width:0;padding:8px;border:1px solid #cfd8e4;border-radius:4px;background:transparent;color:inherit}
+.selected-export-path button,.board-capability-link{white-space:nowrap}
+.board-capability-link{display:inline-flex;align-items:center;text-decoration:none}
+body.proto-dark .selected-export-dialog{background:#172235;color:#e2e8f0;border-color:#3a4a60}
+
+.selected-export-dialog [hidden]{display:none!important}
+.selected-export-dialog .selected-export-field{display:grid;gap:6px;grid-template-columns:100px minmax(0,1fr);align-items:center}
+.selected-export-field select{min-height:34px;padding:0 8px;border:1px solid #cfd8e4;border-radius:4px;background:transparent;color:inherit;font:inherit}
+.selected-data-options fieldset{margin:12px 0;padding:0;border:0}
+.selected-data-options legend,.selected-export-field>span{font-weight:650}
+.selected-data-options fieldset label{margin:6px 0}
+.selected-export-dialog input[type=checkbox]{accent-color:#2869ec}
+.selected-export-dialog [data-download-hint]{display:block;margin-top:6px;color:#64748b}
+.selected-export-dialog [data-feedback]:empty{display:none}
+.selected-export-dialog [data-feedback]{margin:8px 0 0;line-height:1.45;color:#496180}
+.proto-dark .selected-export-field option{background:#172235}
+.proto-dark .selected-export-dialog :is([data-feedback],[data-download-hint]){color:#bbcadf}

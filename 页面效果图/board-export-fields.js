@@ -23,7 +23,7 @@ window.SPCBoardExportFields = {
     "实际器件NG数",
     "器件NG总数",
     "器件NG率（%）",
-    "特殊缺陷总数",
+    "特殊缺陷不良数",
     "器件误报数",
     "器件误报率（%）",
     "器件漏报数",
@@ -83,7 +83,7 @@ window.SPCBoardExportFields = {
       "实际器件NG数": "8",
       "器件NG总数": "8",
       "器件NG率（%）": "0.34",
-      "特殊缺陷总数": "2",
+      "特殊缺陷不良数": "2",
       "器件误报数": "2",
       "器件误报率（%）": "20.00",
       "器件漏报数": "0",
@@ -121,3 +121,21 @@ window.SPCBoardExportFields = {
     }
   }
 };
+
+(() => {
+  const { labels, records } = window.SPCBoardExportFields;
+  const indicators = window.spcQualityIndicators;
+  const start = labels.indexOf('器件总数');
+  labels.splice(start,labels.indexOf('缺件')-start,
+    ...indicators.component.map(column=>column.label),'机器判定器件NG数','实际器件NG数');
+  for (const record of Object.values(records)) {
+    const count = label => Number(record[label].replace(/,/g,''));
+    const stats = indicators.format({
+      componentTotal:count('器件总数'),componentOk:count('器件OK总数'),componentNg:count('器件NG总数'),
+      componentFalse:count('器件误报数'),componentMiss:count('器件漏报数'),componentSpecialNg:count('特殊缺陷不良数')
+    });
+    for (const {key,label} of indicators.component) {
+      if (stats[key] != null && !['componentPass','componentPassRate'].includes(key)) record[label] = stats[key];
+    }
+  }
+})();

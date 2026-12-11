@@ -1,0 +1,40 @@
+:root {
+  --spc-ui-font: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --spc-ui-primary: #165dff;
+  --spc-ui-border: #e5e6eb;
+  --spc-ui-radius: 4px;
+  --spc-ui-gap: 12px;
+}
+html body {font-family:var(--spc-ui-font)}
+body :is(button,input,select,textarea,.new-group,.new-link,.top-title,.title) {font-family:var(--spc-ui-font)}
+body :is(.top,.topbar) h1 {font-size:22px;font-weight:700}
+body :is(.panel-title,.phead-title,.page-visual-head>b) {font-size:16px;font-weight:650}
+body :is(.btn,.control,.center-tab,.dimension-tab) {font-size:13px}
+body :is(.btn,.control,.panel,.page-visual-region) {border-radius:var(--spc-ui-radius)}
+body :is(.filters,.top-actions,.filter-actions) {column-gap:var(--spc-ui-gap)}
+body:not(.proto-dark) :is(.panel,.page-visual-region,.filters) {border-color:var(--spc-ui-border)}
+body:not(.proto-dark) button.btn.primary {background:var(--spc-ui-primary);border-color:var(--spc-ui-primary);color:white}
+body:not(.proto-dark) button.btn.primary:hover {background:#4080ff;border-color:#4080ff}
+body :is(.iconbtn,.icon-btn) svg {width:18px;height:18px;vertical-align:middle}
+
+.quality-sector-sort-options{position:relative}
+.quality-sector-sort-hint{display:inline-block;margin-inline-start:4px;color:inherit}
+.quality-sector-sort-hint::before{content:"ⓘ"}
+.quality-sector-sort-hint::after{content:attr(data-sort-help);display:none;position:absolute;z-index:5;inset-inline:2px;bottom:calc(100% + 5px);padding:7px 9px;border:1px solid #d7dee8;border-radius:4px;background:#fff;color:#334155;font-size:12px;line-height:1.5;text-align:left;white-space:normal;pointer-events:none}
+.quality-sector-sort-hint:hover::after,.quality-sector-sort-options button:focus-visible .quality-sector-sort-hint::after{display:block}
+body.proto-dark .quality-sector-sort-hint::after{background:#1c2a3d;border-color:#3a4a60;color:#e2e8f0}
+
+/* List values share a left edge, including on pages with legacy numeric alignment. */
+@layer spc-table-alignment {
+  table :is(th,td):not(
+    .select-cell,
+    .device-select-cell,
+    .record-select-cell,
+    .pcb-select,
+    .check-cell,
+    :has(> input[type="checkbox"]:only-child),
+    td:only-child[colspan]
+  ) {
+    text-align:left!important;
+  }
+}

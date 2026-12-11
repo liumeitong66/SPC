@@ -1,5 +1,6 @@
 (() => {
   const table = document.querySelector('.pcb-table');
+  const exportButton = document.querySelector('[data-project-export]');
   const deviceView = document.body.hasAttribute('data-device-inspection');
   const excluded = deviceView ? ['设备SN', '设备名称', '设备位置', '最终复判', '最终复判操作员'] : [];
   const labels = [...window.SPCBoardExportFields.labels];
@@ -7,8 +8,7 @@
   const resultColumn = '检测结果';
   const resultIndex = labels.indexOf('最终复判操作员') + 1;
   labels.splice(resultIndex, 0, resultColumn);
-  labels.splice(labels.indexOf('特殊缺陷总数'), 1);
-  labels.splice(labels.indexOf('器件误报率（%）') + 1, 0, '特殊缺陷总数', '特殊缺陷误报数', '特殊缺陷漏报数');
+  const indicators = window.spcQualityIndicators;
   const defaults = ['PCB ID','条码号', ...(deviceView ? ['模板名称'] : []),'设备SN','设备名称','设备位置','机器判定','一次复判','一次复判操作员','最终复判','最终复判操作员','检测开始时间'];
   defaults.push(resultColumn);
   for (const label of excluded) {
@@ -30,7 +30,19 @@
     const fields = labels.filter(label => selected.has(label));
     table.style.width = (192 + fields.reduce((sum, label) => sum + width(label), 0)) + 'px';
     table.innerHTML = '<colgroup><col style="width:52px"><col style="width:60px">'+fields.map(label=>`<col style="width:${width(label)}px">`).join('')+'<col style="width:80px"></colgroup><thead><tr><th><input type="checkbox" aria-label="全选"></th><th>序号</th>'+fields.map(label=>`<th>${label}</th>`).join('')+'<th>操作</th></tr></thead><tbody data-project-pcb-rows>'+rows.map((row,index)=>{
-      const values = {...window.SPCBoardExportFields.records[row.id], 'PCB ID':row.id,'条码号':row.barcode,'模板名称':row.templateName || name,'设备SN':row.sn,'设备名称':row.device,'设备位置':row.area,'机器判定':row.algorithm,'一次复判':row.review,'一次复判操作员':row.reviewer,'最终复判':row.second,'最终复判操作员':row.secondReviewer,'检测开始时间':row.time,'检测时长（s）':row.duration,'器件总数':row.total,'器件OK总数':row.ok};
+      const values = {...window.SPCBoardExportFields.records[row.id], 'PCB ID':row.id,'条码号':row.barcode,'模板名称':row.templateName || name,'设备SN':row.sn,'设备名称':row.device,'设备位置':row.area,'机器判定':row.algorithm,'一次复判':row.review,'一次复判操作员':row.reviewer,'最终复判':row.second,'最终复判操作员':row.secondReviewer,'检测开始时间':row.time,'检测时长（s）':row.duration,'器件总数':row.total};
+      const total = row.total;
+      const ng = total - row.ok;
+      const falseCount = judgment[row.algorithm] === 'NG' ? Math.max(1, Math.round(ng * .18)) : 0;
+      const miss = detectionResult(row) === '漏报' ? Math.max(1, Math.round(ng * .08)) : 0;
+      const stats = indicators.format({
+        componentTotal:total, componentOk:row.ok, componentNg:ng, componentFalse:falseCount, componentMiss:miss,
+        componentPass:Math.max(0,row.ok-falseCount), componentSpecialNg:Math.round(ng*.08),
+        componentSpecialFalse:Math.round(falseCount*.2), componentSpecialMiss:Math.round(miss*.2)
+      });
+      for (const {key,label} of indicators.component) values[label] = stats[key];
+      values['机器判定器件NG数'] = ng + falseCount - miss;
+      values['实际器件NG数'] = ng;
       return `<tr><td><input type="checkbox" aria-label="选择 ${esc(row.id)}"></td><td>${index+1}</td>`+fields.map(label=>{
         const status=['机器判定','一次复判','最终复判'].includes(label);
         const result = label === resultColumn ? detectionResult(row) : status ? judgment[values[label] === '—' ? row.review : values[label]] : values[label];
@@ -40,8 +52,21 @@
       }).join('')+`<td><a class="detail-link" href="${esc(detailUrl(row))}">详情</a></td></tr>`;
     }).join('')+'</tbody>';
     if(!rows.length) table.tBodies[0].innerHTML=`<tr class="pcb-empty-row"><td colspan="${fields.length+3}">暂无符合条件的 PCB</td></tr>`;
-    table.querySelector('thead input').onchange = event => table.querySelectorAll('tbody input').forEach(input=>input.checked=event.target.checked);
+    exportButton.disabled = true;
+    table.querySelector('thead input').disabled = rows.length === 0;
   }
+  table.addEventListener('change', event => {
+    if (!event.target.matches('input[type="checkbox"]')) return;
+    const selectAll = table.querySelector('thead input[type="checkbox"]');
+    const checkboxes = [...table.querySelectorAll('tbody input[type="checkbox"]')];
+    if (event.target === selectAll) {
+      checkboxes.forEach(input => { input.checked = selectAll.checked; });
+    }
+    const selectedCount = checkboxes.filter(input => input.checked).length;
+    selectAll.checked = selectedCount > 0 && selectedCount === checkboxes.length;
+    selectAll.indeterminate = selectedCount > 0 && selectedCount < checkboxes.length;
+    exportButton.disabled = selectedCount === 0;
+  });
   table.addEventListener('click',event=>{const link=event.target.closest('[data-pcb-view]');if(link){event.preventDefault();window.SPCPrototype.toast('将打开 PCB“'+link.textContent+'”的整板视图（当前为演示，不执行实际跳转）','info');}});
   document.querySelector('[data-pcb-columns]').addEventListener('click',event=>{
     event.stopPropagation();

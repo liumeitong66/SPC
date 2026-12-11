@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><script src="analysis-edit-session.js"></script>
+<head><style id="initial-content-guard">body .app>main{visibility:hidden}</style><script src="analysis-edit-session.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SPC集中管理平台 - 器件分析</title>
@@ -18,29 +18,62 @@
 @media(max-width:1400px){.embedded-filters.component-list-filters{height:116px!important;min-height:116px!important;flex-basis:116px!important;row-gap:8px!important}}
 @media(max-width:1000px){.embedded-filters.tree-filters{height:60px!important;min-height:60px!important;flex-basis:60px!important}}
 .component-table .pcb-view-link{color:#2468e8;font-weight:650;text-decoration:none}.component-table .pcb-view-link:hover{text-decoration:underline}</style>
-<link rel="stylesheet" href="sidebar-collapse.css"><link rel="stylesheet" href="filter-compact.css"></head>
+<link rel="stylesheet" href="sidebar-collapse.css"><link rel="stylesheet" href="filter-compact.css"><link rel="stylesheet" href="spc-new-navigation.css"><style>.system-distribution{flex:none;padding-bottom:12px}.system-distribution .phead{display:flex;justify-content:space-between}.system-distribution details{position:relative;font-size:12px;cursor:pointer}.system-distribution details label{position:absolute;right:0;background:white;border:1px solid #ddd;padding:10px;white-space:nowrap;z-index:5}#distribution-body{padding:8px 18px;min-height:80px}#distribution-body .export-bar-list{height:auto;display:grid;gap:4px}#distribution-body .legend-value{white-space:nowrap}#distribution-body .pie-graphic:after{display:none}</style><style>
+.export-charts:has(.system-distribution){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;height:auto;min-height:240px;flex:0 0 auto}
+.system-distribution{min-width:0}.system-distribution #distribution-body{width:100%;box-sizing:border-box}.system-distribution .export-bar-list{width:100%;max-width:700px;margin:auto}.system-distribution .pie-layout{max-width:650px;margin:auto}.quality-page-editor-open .system-distribution{cursor:pointer}@media(max-width:920px){.export-charts:has(.system-distribution){grid-template-columns:1fr}}
+</style><style>
+body .export-charts:has(> .system-distribution) {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,clamp(0px,var(--component-overview-width,calc((100% - 12px)/2)),calc(100% - 272px)))!important;
+  align-items:start;
+  grid-auto-rows:auto;
+  gap:12px;
+}
+body .export-charts > .system-distribution {grid-area:1 / 1!important;width:100%!important;min-height:240px}
+body .export-charts > [data-overview-chart] {grid-area:1 / 2!important;max-width:100%!important;min-width:0;min-height:180px;align-self:stretch}
+body .export-charts > [data-overview-chart]:not([data-layout-resized]){width:100%!important}
+body .export-charts > [data-overview-chart] > .shared-layout-drag{display:none!important}
+@media(max-width:700px){
+  body .export-charts:has(> .system-distribution){grid-template-columns:minmax(0,1fr)!important}
+  body .export-charts > [data-overview-chart]{grid-area:2 / 1!important}
+}
+@media(max-width:1100px){
+  body.quality-page-editor-open .export-charts:has(> .system-distribution){grid-template-columns:minmax(0,1fr)!important}
+  body.quality-page-editor-open .export-charts > [data-overview-chart]{grid-area:2 / 1!important}
+}
+</style><link rel="stylesheet" href="component-arco.css"><link rel="stylesheet" href="spc-ui.css"><style>
+body #distribution-body .export-bar-list{width:min(100%,700px);box-sizing:border-box;margin-inline:auto}
+body #distribution-body .export-bar-row{grid-template-columns:62px minmax(0,1fr) 48px;width:100%}
+body #distribution-body .export-bar-track{width:100%;min-width:0}
+.tree-bulk{display:flex;gap:8px;padding:6px 12px;flex:none}
+.tree-bulk .btn{height:30px}
+</style><style>#distribution-body .position-bars{display:block;width:100%;max-width:700px;margin:0 auto;font:13px system-ui;fill:var(--ink,#334155)}.position-track{fill:#e5eaf1}.proto-dark .position-track{fill:#39465b}</style><style>
+</style><style>
+.image-preview-head{gap:8px;flex-wrap:wrap}
+.preview-types,.preview-tools{display:flex;gap:4px;align-items:center}
+.preview-tools{margin-left:auto}
+.preview-types button,.preview-tools button,.preview-stage>button{border:1px solid #cfd8e4;border-radius:4px;background:#fff;color:#334155;min-height:32px;padding:4px 9px;cursor:pointer}
+.preview-types button[aria-pressed=true]{color:#165dff;background:#e8f3ff;border-color:#91b5ff}
+.preview-tools button{min-width:32px;font-size:18px}
+.preview-stage{position:relative;overflow:hidden;border-radius:5px}
+.preview-stage>button{position:absolute;top:50%;transform:translateY(-50%);font-size:24px}
+.preview-stage>[data-preview-action=previous]{left:8px}
+.preview-stage>[data-preview-action=next]{right:8px}
+.image-preview button:disabled{opacity:.45;cursor:default}
+.image-preview-image[data-type="白图"]{background:#f2f4f7;color:#334155}
+.preview-caption{padding-top:8px;text-align:center;color:#526176;font-size:12px}
+</style><style>.image-preview .image-preview-image{background-size:contain;background-repeat:no-repeat;background-position:center}.component-table .image-thumb{background:center/cover no-repeat url(component-sample-rgb.png)}.component-table .image-thumb[data-image-preview="白图"]{background-image:url(component-sample-white.png)}.component-table .image-thumb::after{content:none}</style><style>
+.image-preview-head .preview-record{display:flex;align-items:center;flex:1 1 300px;flex-wrap:wrap;gap:4px 14px;margin:0;min-width:0}
+.preview-record>div{display:flex;align-items:baseline;gap:5px;min-width:0}
+.preview-record dt{color:#64748b;font-size:12px;white-space:nowrap}
+.preview-record dd{margin:0;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.image-preview-head .preview-types{margin-left:auto}
+.image-preview-head .preview-tools{margin-left:0}
+.component-table tbody tr.preview-current-row td{background:#e8f3ff!important}
+.proto-dark .component-table tbody tr.preview-current-row td{background:#233d63!important}
+</style><link rel="stylesheet" href="template-picker.css"></head>
 <body data-page="defect-analysis-machine">
-  <aside class="sidebar">
-    <div class="brand"><div class="mark"><i></i><i></i></div><div><strong>AOI SPC</strong><small>集中管理平台</small></div></div>
-    <div class="group nav-label">质量分析</div>
-<nav class="nav">
-<a class="item nav-item" href="01-项目统计首页.html" style="text-decoration:none"><span class="ico nav-icon">◉</span>项目统计</a>
-<a class="item nav-item" href="09-设备质量分析.html" style="text-decoration:none"><span class="ico nav-icon">◇</span>设备分析</a>
-<a class="item nav-item" href="03-缺陷分析.html" style="text-decoration:none"><span class="ico nav-icon">▥</span>缺陷分析</a>
-<a class="item nav-item" href="04-误报分析.html" style="text-decoration:none"><span class="ico nav-icon">⌁</span>误报分析</a>
-<a class="item nav-item active" href="04A-不良导出.html" style="text-decoration:none"><span class="ico nav-icon">⇩</span>不良分析</a>
-<a class="item nav-item" href="13-品质预警.html" style="text-decoration:none"><span class="ico nav-icon">⚑</span>告警分析</a>
-<div class="group nav-label">数据管理</div>
-<a class="item nav-item" href="02-单板查询与结果追溯.html" style="text-decoration:none"><span class="ico nav-icon">▤</span>单板查询</a>
-<a class="item nav-item" href="08-设备与区域管理.html" style="text-decoration:none"><span class="ico nav-icon">▦</span>设备管理</a>
-<a class="item nav-item" href="14-告警管理.html" style="text-decoration:none"><span class="ico nav-icon">⚙</span>告警管理</a>
-<div class="group nav-label">系统管理</div>
-<a class="item nav-item" href="10-用户管理.html" style="text-decoration:none"><span class="ico nav-icon">♟</span>用户授权</a>
-<a class="item nav-item" href="11-角色管理.html" style="text-decoration:none"><span class="ico nav-icon">♧</span>角色管理</a>
-<a class="item nav-item" href="12-个人中心.html" style="text-decoration:none"><span class="ico nav-icon">☻</span>个人中心</a>
-</nav>
-    <div class="foot"><div class="avatar">管</div><div><b>admin</b><small>平台管理员</small></div><span style="margin-left:auto">⌄</span></div>
-  </aside>
+  <aside class="sidebar new-sidebar"><div class="new-brand"><i><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6V42H42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 22V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 6V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 14V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i> AOI SPC</div><button class="new-collapse" aria-label="折叠菜单"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 36L12 24L24 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 36L24 24L36 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="new-nav"><section><button class="new-group" data-group="0" aria-expanded="true"><i class="new-group-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6V42H42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 22V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 6V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 14V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="new-group-label">检测分析</span><span><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 18L24 30L12 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><a href="01-项目统计首页.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6V42H42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 22V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 6V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 14V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">项目统计</span></a><a href="03-缺陷分析.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4V24H44Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.0844 18H30V4.91553C36.2202 6.86917 41.1308 11.7798 43.0844 18Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">缺陷分析</span></a><a href="04A-不良导出.html" class="new-link selected" aria-current="page"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="6" width="24" height="36" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 12H6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20H6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 28H6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 36H6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 12H36" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 20H36" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 28H36" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 36H36" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">器件分析</span></a><a href="05-制程能力分析.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6V42H42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 34L22 18L32 27L42 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">制程能力分析</span></a></div></section><section><button class="new-group" data-group="1" aria-expanded="true"><i class="new-group-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M34 12V20V21C31.0449 21 28.3892 22.2818 26.5585 24.3198C24.9678 26.0906 24 28.4323 24 31C24 31.5789 24.0492 32.1463 24.1436 32.6983C24.6579 35.7046 26.5143 38.2529 29.0741 39.7046C26.4116 40.5096 22.8776 41 19 41C10.7157 41 4 38.7614 4 36V28V20V12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 31C44 36.5228 39.5228 41 34 41C32.2091 41 30.5281 40.5292 29.0741 39.7046C26.5143 38.2529 24.6579 35.7046 24.1436 32.6983C24.0492 32.1463 24 31.5789 24 31C24 28.4323 24.9678 26.0906 26.5585 24.3198C28.3892 22.2818 31.0449 21 34 21C39.5228 21 44 25.4772 44 31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 12C34 14.7614 27.2843 17 19 17C10.7157 17 4 14.7614 4 12C4 9.23858 10.7157 7 19 7C27.2843 7 34 9.23858 34 12Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 28C4 30.7614 10.7157 33 19 33C20.807 33 22.5393 32.8935 24.1436 32.6983" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20C4 22.7614 10.7157 25 19 25C21.7563 25 24.339 24.7522 26.5585 24.3198" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.8281 33.8281L40.9997 37.9997" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 31C38 32.1046 37.5523 33.1046 36.8284 33.8284C36.1046 34.5523 35.1046 35 34 35C31.7909 35 30 33.2091 30 31C30 28.7909 31.7909 27 34 27C36.2091 27 38 28.7909 38 31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 31C44 36.5228 39.5228 41 34 41" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="new-group-label">数据管理</span><span><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 18L24 30L12 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><a href="02-单板查询与结果追溯.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M34 12V20V21C31.0449 21 28.3892 22.2818 26.5585 24.3198C24.9678 26.0906 24 28.4323 24 31C24 31.5789 24.0492 32.1463 24.1436 32.6983C24.6579 35.7046 26.5143 38.2529 29.0741 39.7046C26.4116 40.5096 22.8776 41 19 41C10.7157 41 4 38.7614 4 36V28V20V12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 31C44 36.5228 39.5228 41 34 41C32.2091 41 30.5281 40.5292 29.0741 39.7046C26.5143 38.2529 24.6579 35.7046 24.1436 32.6983C24.0492 32.1463 24 31.5789 24 31C24 28.4323 24.9678 26.0906 26.5585 24.3198C28.3892 22.2818 31.0449 21 34 21C39.5228 21 44 25.4772 44 31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 12C34 14.7614 27.2843 17 19 17C10.7157 17 4 14.7614 4 12C4 9.23858 10.7157 7 19 7C27.2843 7 34 9.23858 34 12Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 28C4 30.7614 10.7157 33 19 33C20.807 33 22.5393 32.8935 24.1436 32.6983" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20C4 22.7614 10.7157 25 19 25C21.7563 25 24.339 24.7522 26.5585 24.3198" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.8281 33.8281L40.9997 37.9997" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 31C38 32.1046 37.5523 33.1046 36.8284 33.8284C36.1046 34.5523 35.1046 35 34 35C31.7909 35 30 33.2091 30 31C30 28.7909 31.7909 27 34 27C36.2091 27 38 28.7909 38 31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 31C44 36.5228 39.5228 41 34 41" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">单板查询</span></a><a href="07-数据上传监控.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="undefined7f10b972" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48" style="mask-type: alpha"><path d="M48 0H0V48H48V0Z" fill="currentColor"/></mask><g mask="url(#undefined7f10b972)"><path d="M6 24.0083V42H42V24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 15L24 6L15 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.9917 32V6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="new-link-label">数据加载</span></a><a href="08-设备与区域管理.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M41.5 10H35.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 6V14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 10L5.5 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 24H5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 20V28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.5 24H21.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.5 38H35.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 34V42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 38H5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">本机管理</span></a></div></section><section><button class="new-group" data-group="2" aria-expanded="true"><i class="new-group-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M41.5 10H35.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 6V14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 10L5.5 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 24H5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 20V28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.5 24H21.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.5 38H35.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 34V42" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 38H5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="new-group-label">系统管理</span><span><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 18L24 30L12 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><a href="10-用户管理.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">用户管理</span></a><a href="11-角色管理.html" class="new-link "><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 20C22.866 20 26 16.866 26 13C26 9.13401 22.866 6 19 6C15.134 6 12 9.13401 12 13C12 16.866 15.134 20 19 20Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.6077 7C34.6405 8.2249 36.0001 10.4537 36.0001 13C36.0001 15.5463 34.6405 17.7751 32.6077 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 40.8V42H34V40.8C34 36.3196 34 34.0794 33.1281 32.3681C32.3611 30.8628 31.1372 29.6389 29.6319 28.8719C27.9206 28 25.6804 28 21.2 28H16.8C12.3196 28 10.0794 28 8.36808 28.8719C6.86278 29.6389 5.63893 30.8628 4.87195 32.3681C4 34.0794 4 36.3196 4 40.8Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M43.9999 42.0001V40.8001C43.9999 36.3197 43.9999 34.0795 43.128 32.3682C42.361 30.8629 41.1371 29.6391 39.6318 28.8721" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="new-link-label">角色管理</span></a></div></section></nav><div class="new-account"><div class="new-pop" hidden><p>账号名称 <b>admin</b></p><p>角色名称 <b>平台管理员</b></p><hr><a href="12-个人中心.html">个人中心</a></div><button class="new-user" aria-expanded="false"><span><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>admin</b><small>平台管理员</small></div><svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 18L24 30L12 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></aside>
   <div class="app">
     <header class="top"><div class="title"><h1>器件分析</h1></div><div class="top-actions"><button class="iconbtn">?</button><button class="iconbtn">◌</button><a class="account-entry" href="12-个人中心.html" title="账号信息"><span class="account-avatar">管</span><span class="account-copy"><b>admin</b><small>平台管理员</small></span><span class="account-chevron">⌄</span></a></div></header>
     <main class="main"><section class="dimension-tabs component-analysis-toolbar" aria-label="器件分析维度及统计口径">
@@ -52,34 +85,45 @@
       </section>
       <section class="export-charts">
         <div class="panel export-chart" data-overview-chart data-chart-type="pie"><div class="phead"><div class="phead-title"><b data-overview-title>不良类型占比</b></div></div><div class="export-chart-body" data-overview-body></div></div>
-      </section>
-      <section class="export-workspace">
+      <section class="panel system-distribution"><div class="phead"><b id="distribution-title">位号分布</b></div><div id="distribution-body"></div></section></section><section class="export-workspace">
         <div class="panel tree-panel">
           <div class="phead"><div class="phead-title"><b data-tree-title>不良类型</b><span class="tree-summary" data-tree-summary>共 5 类 · 18 个位号</span></div></div>
           <section class="filters embedded-filters tree-filters" aria-label="不良类型查询">
             <div class="field query-field"><div class="control"><span>⌕</span><input data-query-input type="text" placeholder="请输入位号"></div></div>
             <div class="actions"><button class="btn" data-query-action="reset">重置</button><button class="btn primary" data-query-action="search">查询</button></div>
           </section>
-          <div class="tree-body" data-defect-tree></div>
+          <div class="tree-bulk" aria-label="批量勾选"><button class="btn" type="button" data-tree-bulk="all">全选</button><button class="btn" type="button" data-tree-bulk="invert">反选</button></div><div class="tree-body" data-defect-tree></div>
         </div>
         <div class="panel component-panel">
           <div class="component-toolbar">
             <div class="component-heading"><b>器件明细</b><span data-selection-path>请选择具体位号</span></div>
-            <div class="export-actions"><button class="btn">导出该页报表</button><button class="btn" data-export-root disabled>导出所选不良类型</button><button class="btn" data-export-leaf disabled>导出所选位号</button></div>
+            <div class="export-actions"><button class="btn" type="button" data-component-export disabled>导出所选</button></div>
           </div>
           <section class="filters embedded-filters component-list-filters" aria-label="器件明细查询">
             <div class="field"><label>时间范围</label><div class="control"><span>▣</span><span>2026-08-01 至 2026-08-04</span></div></div>
             <div class="field barcode-number"><label>条码号</label><div class="control"><span aria-hidden="true">⌕</span><input class="proto-search" type="text" aria-label="条码号" placeholder="请输入条码号" autocomplete="off"><button type="button" class="board-scan-trigger" data-barcode-scan aria-label="扫码输入条码号" title="扫码输入条码号"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM15 19h2v2h-2z" fill="currentColor"/></svg></button></div></div><div class="field"><label>模板名称</label><div class="control"><span class="placeholder">全部模板</span><span class="chev">⌄</span></div></div>
             <div class="field"><label>设备名称/SN</label><div class="control"><span>⌕</span><input type="text" aria-label="设备名称/SN" placeholder="请输入设备名称或SN"></div></div>
-            <div class="actions"><button class="btn">重置</button><button class="btn primary">查询</button></div>
+            <div class="field component-result-field">
+              <label>器件检测结果</label>
+              <details data-component-results>
+                <summary class="control" aria-label="器件检测结果"><span data-component-result-value>请选择器件检测结果</span><span class="chev" aria-hidden="true">⌄</span></summary>
+                <div class="component-result-options">
+                  <label><input type="checkbox" value="不良">不良</label>
+                  <label><input type="checkbox" value="直通">直通</label>
+                  <label><input type="checkbox" value="误报">误报</label>
+                  <label><input type="checkbox" value="漏报">漏报</label>
+                </div>
+              </details>
+            </div>
+            <div class="actions"><button type="button" class="btn" data-component-reset>重置</button><button type="button" class="btn primary" data-component-query>查询</button></div>
           </section>
-          <div class="component-tablebox"><table class="component-table"><colgroup><col style="width:60px"><col style="width:170px"><col style="width:170px"><col style="width:110px"><col style="width:150px"><col style="width:180px"><col style="width:100px"><col style="width:150px"><col style="width:90px"><col style="width:90px"><col style="width:220px"><col style="width:140px"><col style="width:180px"><col style="width:190px"><col style="width:190px"><col style="width:190px"></colgroup><thead><tr><th class="sticky-seq">序号</th><th class="sticky-order">PCB ID</th><th>条码号</th><th>模板名称</th><th>封装类型</th><th>不良类型</th><th>料号</th><th>位号</th><th>设备 SN</th><th>RGB图</th><th>白图</th><th>拼板ID</th><th>检测开始时间</th><th>机器判定</th><th>一次复判</th><th>最终复判</th></tr></thead><tbody data-component-rows><tr class="empty-row"><td colspan="16">请在左侧选择一个具体位号</td></tr></tbody></table></div>
+          <div class="component-tablebox"><table class="component-table"><colgroup><col style="width:60px"><col style="width:170px"><col style="width:170px"><col style="width:110px"><col style="width:150px"><col style="width:180px"><col style="width:100px"><col style="width:150px"><col style="width:90px"><col style="width:90px"><col style="width:220px"><col style="width:140px"><col style="width:180px"><col style="width:190px"><col style="width:190px"><col style="width:190px"><col style="width:138px"></colgroup><thead><tr><th class="sticky-seq">序号</th><th class="sticky-order">PCB ID</th><th>条码号</th><th>模板名称</th><th>封装类型</th><th>不良类型</th><th>料号</th><th>位号</th><th>设备 SN</th><th>RGB图</th><th>白图</th><th>拼板ID</th><th>检测开始时间</th><th>机器判定</th><th>一次复判</th><th>最终复判</th><th>器件检测结果</th></tr></thead><tbody data-component-rows><tr class="empty-row"><td colspan="17">请在左侧选择一个具体位号</td></tr></tbody></table></div>
           <div class="pager"><span data-component-count>共0条</span><div class="pages"><span class="page">‹</span><span class="page on">1</span><span class="page">›</span></div></div>
         </div>
       </section>
     </main>
   </div>
-  <div class="image-preview" aria-hidden="true"><div class="image-preview-card"><div class="image-preview-head"><span data-preview-title>图片预览</span><button class="image-preview-close" type="button" aria-label="关闭">×</button></div><div class="image-preview-image" data-preview-image>图片占位预览</div></div></div>  <script src="spc-prototype.js"></script>
+  <div class="image-preview" aria-hidden="true"><div class="image-preview-card" role="dialog" aria-modal="true" aria-label="器件图片预览"><div class="image-preview-head"><dl class="preview-record" aria-live="polite"><div><dt>PCB ID</dt><dd data-preview-pcb></dd></div><div><dt>位号</dt><dd data-preview-position></dd></div><div><dt>料号</dt><dd data-preview-part></dd></div></dl><div class="preview-types"><button type="button" data-preview-type="RGB图">RGB图</button><button type="button" data-preview-type="白图">白图</button></div><div class="preview-tools"><button type="button" data-preview-action="clockwise" title="顺时针旋转" aria-label="顺时针旋转">↻</button><button type="button" data-preview-action="counter" title="逆时针旋转" aria-label="逆时针旋转">↺</button><button type="button" data-preview-action="out" title="缩小" aria-label="缩小">−</button><button type="button" data-preview-action="in" title="放大" aria-label="放大">＋</button><button type="button" data-preview-action="close" title="关闭" aria-label="关闭">×</button></div></div><div class="preview-stage"><div class="image-preview-image" data-preview-image></div><button type="button" data-preview-action="previous" title="上一条记录" aria-label="上一条记录">‹</button><button type="button" data-preview-action="next" title="下一条记录" aria-label="下一条记录">›</button></div><div class="preview-caption" data-preview-caption aria-live="polite"></div></div></div>  <script src="quality-indicators.js"></script><script src="spc-prototype.js"></script>
   <script>
     (() => {
       let currentMouth = new URLSearchParams(location.search).get('mouth') || 'original';
@@ -130,12 +174,80 @@
       const treeTitle = document.querySelector('[data-tree-title]');
       const treeSummary = document.querySelector('[data-tree-summary]');
       const rowsBody = document.querySelector('[data-component-rows]');
+      rowsBody.addEventListener('click', event => {
+        const link = event.target.closest('.pcb-view-link');
+        if (!link) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.SPCPrototype.toast('将打开 PCB“' + link.textContent.trim() + '”的单板分析（演示）','info');
+      });
       const selectionPath = document.querySelector('[data-selection-path]');
       const countText = document.querySelector('[data-component-count]');
-      const exportRoot = document.querySelector('[data-export-root]');
-      const exportLeaf = document.querySelector('[data-export-leaf]');
+      const exportButton = document.querySelector('[data-component-export]');
+      let treePristine = true;
+      function includedInView(button) {
+        return treePristine || button.previousElementSibling?.checked ||
+          button.closest('.tree-group').querySelector('[data-tree-check="root"]')?.checked;
+      }
+      function syncComponentExport() {
+        exportButton.disabled = !tree.querySelector('.tree-check:checked') && !rowsBody.querySelector('.select-row-check:checked');
+      }
+      window.spcComponentExportSelection = () => ({
+        rootLabel: currentConfig.rootLabel, leafLabel: currentConfig.leafLabel,
+        roots: [...tree.querySelectorAll('[data-tree-check="root"]:checked')].map(check => {
+          const name=check.nextElementSibling.querySelector('span:not(.tree-arrow)').textContent;
+          const count=check.nextElementSibling.querySelector('.tree-count').textContent;
+          return [name,count];
+        }),
+        leaves: [...tree.querySelectorAll('[data-tree-check="leaf"]:checked')].map(check => {
+          const button=check.nextElementSibling;
+          const parent=button.closest('.tree-group').querySelector('[data-tree-root] span:not(.tree-arrow)').textContent;
+          return [parent,button.dataset.treeLeaf,button.querySelector('.tree-count').textContent];
+        })
+      });
       const queryLabel = document.querySelector('[data-query-label]');
       const queryInput = document.querySelector('[data-query-input]');
+      const detailFilters = document.querySelector('.component-list-filters');
+      const resultOptions = detailFilters.querySelector('[data-component-results]');
+      const barcodeSearch = detailFilters.querySelector('input[aria-label="条码号"]');
+      const deviceSearch = detailFilters.querySelector('input[aria-label="设备名称/SN"]');
+      const detailTime = detailFilters.querySelector('.field:first-child .control');
+      const templateField = [...detailFilters.querySelectorAll('.field')].find(field => field.querySelector('label')?.textContent==='模板名称');
+      const emptyFilters = () => ({results:[],templates:[],barcode:'',device:'',start:'',end:''});
+      let appliedFilters = emptyFilters();
+      const resultInputs = [...resultOptions.querySelectorAll('input')];
+      const selectedResults = () => resultInputs.filter(input => input.checked).map(input => input.value);
+      function updateResultText() {
+        const values = selectedResults();
+        resultOptions.querySelector('[data-component-result-value]').textContent = values.length ? values.join('、') : '请选择器件检测结果';
+      }
+      resultOptions.addEventListener('change',updateResultText);
+      document.addEventListener('click',event => { if (!resultOptions.contains(event.target)) resultOptions.open=false; });
+      resultOptions.addEventListener('keydown',event => {
+        if (event.key==='Escape') { resultOptions.open=false; resultOptions.querySelector('summary').focus(); }
+      });
+      detailFilters.querySelector('[data-component-query]').addEventListener('click',event => {
+        event.stopPropagation();
+        appliedFilters = {
+          results:selectedResults(),templates:window.spcTemplatePicker?.read(templateField)||[],
+          barcode:normalizeQuery(barcodeSearch.value),device:normalizeQuery(deviceSearch.value),
+          start:detailTime.dataset.start||'',end:detailTime.dataset.end||''
+        };
+        resultOptions.open=false;
+        renderCheckedRows(selectedRoot,selectedLeaf);
+      });
+      detailFilters.querySelector('[data-component-reset]').addEventListener('click',event => {
+        event.stopPropagation();
+        barcodeSearch.value=deviceSearch.value='';
+        resultInputs.forEach(input => input.checked=false);
+        updateResultText();
+        resultOptions.open=false;
+        delete detailTime.dataset.start;
+        delete detailTime.dataset.end;
+        detailTime.innerHTML='<span>▣</span><span>2026-08-01 至 2026-08-04</span>';
+        appliedFilters = emptyFilters();
+        renderCheckedRows(selectedRoot,selectedLeaf);
+      });
       const queryFieldConfig = {
         defect:{field:'leaf',label:'位号'},
         package:{field:'root',label:'封装类型名称'},
@@ -158,9 +270,25 @@
           cursor += item.count / total * 100;
           return `${chartColors[index%chartColors.length]} ${start.toFixed(2)}% ${cursor.toFixed(2)}%`;
         }).join(',');
-        const legend = items.map((item,index) => `<div class="legend-item" title="${item.name}"><i class="legend-dot" style="background:${chartColors[index%chartColors.length]}"></i><span class="legend-name">${item.name}</span><span class="legend-value">${(item.count/total*100).toFixed(1)}%</span></div>`).join('');
-        return `<div class="pie-layout"><div class="pie-graphic" style="background:conic-gradient(${stops})" aria-label="占比饼图"></div><div class="chart-legend">${legend}</div></div>`;
+        const legend = items.map((item,index) => `<div class="legend-item" title="${item.name} · ${item.count.toLocaleString()} 个 · ${(item.count/total*100).toFixed(1)}%"><i class="legend-dot" style="background:${chartColors[index%chartColors.length]}"></i><span class="legend-name">${item.name}</span><span class="legend-value">${(item.count/total*100).toFixed(1)}%</span></div>`).join('');
+        return `<div class="pie-layout"><div class="pie-graphic" style="background:conic-gradient(${stops})" aria-label="占比饼图" data-slices='${JSON.stringify(items.map(item=>[item.name,item.count,item.count/total]))}'></div><div class="chart-legend">${legend}</div></div>`;
       };
+      document.addEventListener('pointermove', event => {
+        const pie = event.target.closest('.pie-graphic[data-slices]');
+        if (!pie) return;
+        const box = pie.getBoundingClientRect();
+        const x = (event.clientX-box.left)/box.width-.5;
+        const y = (event.clientY-box.top)/box.height-.5;
+        let angle = (Math.atan2(x,-y)/(2*Math.PI)+1)%1;
+        for (const [name,count,share] of JSON.parse(pie.dataset.slices)) {
+          if (angle < share) {
+            const title = name+' · '+count.toLocaleString()+' 个 · '+(share*100).toFixed(1)+'%';
+            if (pie.title !== title) pie.title = title;
+            break;
+          }
+          angle -= share;
+        }
+      });
       const barMarkup = items => {
         const max = Math.max(...items.map(item => item.count),1);
         return `<div class="export-bar-list">${items.map(item => `<div class="export-bar-row" title="${item.name}：${item.count.toLocaleString()}"><span class="export-bar-label">${item.name}</span><div class="export-bar-track"><div class="export-bar-fill" style="width:${Math.max(2,item.count/max*100).toFixed(2)}%"></div></div><span class="export-bar-value">${item.count.toLocaleString()}</span></div>`).join('')}</div>`;
@@ -198,72 +326,198 @@
       const renderOverviewChart = config => {
         const isPie = currentDimension === 'defect';
         overviewChart.dataset.chartType = isPie ? 'pie' : 'bar';
-        overviewTitle.textContent = isPie ? (currentMouth === 'original' ? '不良类型占比' : '误报类型占比') : `${config.label}数量分布`;
+        overviewTitle.textContent = isPie ? (currentMouth === 'original' ? '不良类型占比' : '误报类型占比') : `${config.label}分布`;
         overviewBody.innerHTML = config.roots.length ? (isPie ? pieMarkup(rootItems(config)) : barMarkup(rootItems(config))) : emptyChartMarkup('请调整当前查询条件');
       };
+      const fixedChart=document.querySelector('.system-distribution');
+      const distributionColorKey=key=>'spc-page-component-distribution-color:'+location.pathname+':'+key;
+      const getDistributionColor=key=>localStorage.getItem(distributionColorKey(key))||
+        localStorage.getItem('component-distribution-color-'+key)||'#3478f6';
+      fixedChart.tabIndex=0;
+      function configureDistribution(){
+        const key=currentDimension;
+        window.spcOpenFixedChartStyle?.(fixedChart,{
+          title:fixedChart.querySelector('#distribution-title').textContent,
+          color:getDistributionColor(key),
+          onColorChange:color=>{localStorage.setItem(distributionColorKey(key),color);renderDistribution();}
+        });
+      }
+      fixedChart.onclick=configureDistribution;
+      fixedChart.onkeydown=event=>{if(event.target===fixedChart&&(event.key==='Enter'||event.key===' ')){event.preventDefault();configureDistribution();}};
+      function renderDistribution() {
+        const isBar = currentDimension === 'defect';
+        const color = getDistributionColor(currentDimension);
+        document.querySelector('#distribution-title').textContent = isBar ? '位号分布' : '不良分布';
+        const counts = new Map(); const roots = new Map();
+        for (const button of tree.querySelectorAll('[data-tree-leaf]')) {
+          if (!includedInView(button)) continue;
+                    const rootName=button.closest('.tree-group').querySelector('[data-tree-root] span:not(.tree-arrow)').textContent;
+          const leafCount=Number(button.querySelector('.tree-count').textContent.replaceAll(',',''));
+          roots.set(rootName,(roots.get(rootName)||0)+leafCount);
+          const name = button.dataset.treeLeaf;
+          counts.set(name,(counts.get(name) || 0) + Number(button.querySelector('.tree-count').textContent.replaceAll(',','')));
+        }
+        const items = Array.from(counts, ([name,count]) => ({name,count})).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,'en',{numeric:true}));
+                const totals=Array.from(roots,([name,count])=>({name,count})).sort((a,b)=>b.count-a.count);
+        overviewBody.innerHTML=totals.length?(isBar?pieMarkup(totals):barMarkup(totals)):emptyChartMarkup('请勾选树中的数据');
+        const chart = document.querySelector('#distribution-body');
+        if (!items.length) {chart.textContent='暂无选中数据';return;}
+        if (isBar) {
+          const top = items.slice(0,10);
+          const maximum = Math.max(1, ...top.map(item => item.count));
+          const trackWidth = 420;
+          const rows = top.map((item,index) => {
+            const y = index * 24 + 16;
+            const width = item.count / maximum * trackWidth;
+            return '<g><title>'+item.name+'：'+item.count+'</title>'
+              + '<text x="0" y="'+(y+4)+'">'+item.name+'</text>'
+              + '<rect class="position-track" x="74" y="'+(y-6)+'" width="'+trackWidth+'" height="12" rx="2"/>'
+              + '<rect x="74" y="'+(y-6)+'" width="'+width+'" height="12" rx="2" fill="'+color+'"/>'
+              + '<text x="550" y="'+(y+4)+'" text-anchor="end">'+item.count.toLocaleString()+'</text></g>';
+          });
+          chart.innerHTML = '<svg class="position-bars" width="100%" height="'+(top.length*24+8)+'" viewBox="0 0 550 '+(top.length*24+8)+'" role="img" aria-label="位号不良数量排名">'+rows.join('')+'</svg>';
+        } else {
+          chart.innerHTML = pieMarkup(items).replaceAll(chartColors[0],color);
+          chart.querySelectorAll('.legend-value').forEach((label,index)=>{label.textContent=items[index].count.toLocaleString()+' · '+label.textContent;});
+        }
+      }
+
       const renderTree = config => {
         tree.innerHTML = config.roots.length ? config.roots.map((root,index) => `<div class="tree-group ${index===0?'expanded':''}" data-tree-group="${root.code}"><button class="tree-type" type="button" aria-expanded="${index===0?'true':'false'}" data-tree-root="${root.code}"><span class="tree-arrow">›</span><span>${root.name}</span><span class="tree-count">${root.count.toLocaleString()}</span></button><div class="tree-children">${root.leaves.map(([leaf,count]) => `<button class="tree-position" type="button" data-tree-leaf="${leaf}" data-parent-root="${root.code}"><span>${leaf}</span><span class="tree-count">${count}</span></button>`).join('')}</div></div>`).join('') : '<div class="tree-empty"><div><b>暂无匹配数据</b><span>请调整当前查询条件</span></div></div>';
       };
-      const componentRows = (config,root,leaf) => {
-        const projectsByDimension = {
-          defect:['3267504J2G_A面','1-A','329134S_P129'],
-          package:['155042F_P9','3267504J2G_A面','1-A'],
-          part:['329134S_P129','155042F_P9','3267504J2G_A面'],
-          position:['1-A','329134S_P129','155042F_P9']
-        };
-        return Array.from({length:6},(_,index) => {
-          const packageName = currentDimension==='package' ? root.name : ['0402','0603','SOT-23'][index%3];
-          const partNumber = currentDimension==='part' ? root.name : ['RC0402FR-0710KL','CL10A105KA8NNNC','MMBT3904'][index%3];
-          const defectType = currentDimension==='defect' ? root.name : leaf.split(' / ')[0];
-          const position = currentDimension==='position' ? root.name : (currentDimension==='defect' ? leaf : ['R118','C56','U15'][index%3]);
-          const pcb = `${config.seed}_${root.code}_${String(index+1).padStart(3,'0')}`;
-          const defectResults = [
-            '偏移、少锡',
-            '缺件、连锡',
-            '错件、极反',
-            '虚焊、少锡',
-            '多锡、连锡',
-            '定位异常、偏移'
-          ];
-          const reviewResult = currentDimension==='defect'
-            ? Array.from(new Set([root.name,...defectResults[index].split('、')])).join('、')
-            : defectResults[index];
-          return {
-            sn:{defect:['SI1020E1112','SI1020E1148'],package:['SI1020E1206','SI1020E1218'],part:['SI1020E1322','SI1020E1336'],position:['SI1020E1412','SI1020E1428']}[currentDimension][index%2],
-            project:projectsByDimension[currentDimension][index%3], pcb, barcode:`BORDER-${config.seed}-${String(8401+index)}`, panel:`PANEL-${config.seed}-${String(index+1).padStart(2,'0')}`,
-            packageName, partNumber, defectType, position, startTime:`2026-08-04 14:${String(29-index*2).padStart(2,'0')}:18`,
-            machine:reviewResult, firstReview:index%3===0?'OK':reviewResult, secondReview:index%2===0?'OK':reviewResult
-          };
-        }).filter(row => currentMouth === 'original' || (currentMouth === 'review' ? row.firstReview : row.secondReview) === 'OK');
+      const projectsByDimension = {
+        defect:['3267504J2G_A面','1-A','329134S_P129'],
+        package:['155042F_P9','3267504J2G_A面','1-A'],
+        part:['329134S_P129','155042F_P9','3267504J2G_A面'],
+        position:['1-A','329134S_P129','155042F_P9']
       };
-      const judgeClass = value => value==='OK' ? 'good' : 'bad';
-      const renderComponentRows = (rows,path,{leafSelected=false}={}) => {
-        rowsBody.innerHTML = rows.map((row,index) => `<tr><td class="sticky-seq">${index+1}</td><td class="sticky-order" title="${row.pcb}"><a class="pcb-view-link" href="02B-单板记录详情.html?view=board&source=${currentMouth==='original'?'bad':'false'}&pcb=${encodeURIComponent(row.pcb)}&barcode=${encodeURIComponent(row.barcode)}&project=${encodeURIComponent(row.project)}&sn=${encodeURIComponent(row.sn)}" title="查看整板视图">${row.pcb}</a></td><td title="${row.barcode}">${row.barcode}</td><td>${row.project}</td><td>${row.packageName}</td><td>${row.defectType}</td><td title="${row.partNumber}">${row.partNumber}</td><td>${row.position}</td><td>${row.sn}</td><td><button class="image-thumb" type="button" data-image-preview="RGB图" aria-label="查看 RGB图"></button></td><td><button class="image-thumb" type="button" data-image-preview="白图" aria-label="查看 白图"></button></td><td>${row.panel}</td><td>${row.startTime}</td><td><span class="judge ${judgeClass(row.machine)}">${row.machine}</span></td><td><span class="judge ${judgeClass(row.firstReview)}">${row.firstReview}</span></td><td><span class="judge ${judgeClass(row.secondReview)}">${row.secondReview}</span></td></tr>`).join('');
+      window.spcComponentTemplateNames = Object.values(projectsByDimension).flat();
+      const componentRows = (config,root,leaf,dimension=currentDimension,date="2026-08-04") => {
+        return Array.from({length:6},(_,index) => {
+          const packageName = dimension==='package' ? root.name : ['0402','0603','SOT-23'][index%3];
+          const partNumber = dimension==='part' ? root.name : ['RC0402FR-0710KL','CL10A105KA8NNNC','MMBT3904'][index%3];
+          const defectType = dimension==='defect' ? root.name : leaf.split(' / ')[0];
+          const position = dimension==='position' ? root.name : (dimension==='defect' ? leaf : ['R118','C56','U15'][index%3]);
+          const pcb = `${config.seed}_${root.code}_${String(index+1).padStart(3,'0')}`;
+          const defect = defectType === '极性反' ? '极反' : defectType;
+          const machine = index===3 ? '虚焊' : [0,1,4].includes(index) ? defect : '';
+          const firstReview = index===1 ? '极反' : index===4 ? defect : index===5 ? '少锡' : '';
+          const secondReview = index===1 ? '缺件' : index===5 ? defect : '';
+          const resultClass = machine ? (secondReview ? '不良' : '误报') : (secondReview ? '漏报' : '直通');
+          const resultDefect = secondReview || firstReview || machine;
+          return {
+            sn:{defect:['SI1020E1112','SI1020E1148'],package:['SI1020E1206','SI1020E1218'],part:['SI1020E1322','SI1020E1336'],position:['SI1020E1412','SI1020E1428']}[dimension][index%2],
+            project:projectsByDimension[dimension][index%3], pcb, barcode:`BORDER-${config.seed}-${String(8401+index)}`, panel:`PANEL-${config.seed}-${String(index+1).padStart(2,'0')}`,
+            packageName, partNumber, defectType, position, startTime:`${date} 14:${String(29-index*2).padStart(2,'0')}:18`,
+            machine, firstReview, secondReview, resultClass, resultDefect
+          };
+        });
+      };
+      const matchesMouth = row => currentMouth === 'original' || Boolean(row.machine &&
+        !(currentMouth === 'review' ? row.firstReview : row.secondReview));
+      const extraDefects=['缺件','错位/偏移','错件','少锡','多锡','虚焊','连锡','立碑','极反','多件','翻件','本体浮高','翘脚','爬锡不良','损件','飞件','跨件连锡','脏污异物','锡球','金手指缺陷','红胶','侧立','偏移','其他','冷焊','少胶','多胶','桥丝断裂','测距NG','SN NG'];
+      window.spcComponentDefectFields=[...new Set([...dimensionData.defect.roots.map(root=>root.name),...extraDefects])];
+      window.spcComponentTrendRecords=()=>{
+        const config=getFilteredConfig('defect');
+        const templateIds=new Map(window.spcComboSamples?.projects.map(project=>[project.name,project.uuid]));
+        const devicesBySn=new Map(window.spcComboSamples?.devices.map(device=>[device.sn,device]));
+        const areasByName=new Map(window.spcQualityChartSamples?.comparisonDevices?.map(device=>[device.name,device.area]));
+        const records=[];
+        // Reuse the component detail generator across ten demo days.
+        for(let day=0;day<10;day++){
+          const date=new Date(Date.UTC(2026,6,26+day)).toISOString().slice(0,10);
+          for(const [typeIndex,root] of config.roots.entries()){
+            const count=Math.max(1,root.leaves.length-(day+typeIndex)%3);
+            for(const [leaf] of root.leaves.slice(0,count)){
+              for(const row of componentRows(config,root,leaf,'defect',date)){
+                if (!matchesMouth(row)) continue;
+                const device=devicesBySn.get(row.sn);
+                const area=areasByName.get(device?.name);
+                records.push({
+                  '统计时间':date,'日期':date,'检测开始时间':row.startTime,'模板名称':row.project,'模板ID':templateIds.get(row.project)||row.project,
+                  '设备名称':device?.name,'设备位置（一级）':area,'设备位置（二级）':area&&area.replace('区域','产线')+'1',
+                  '位号':row.position,'料号':row.partNumber,'封装类型':row.packageName,'不良类型':row.defectType,
+                  '设备 SN':row.sn,'设备SN':row.sn,'PCB ID':row.pcb,'条码号':row.barcode,'拼板ID':row.panel,
+                  '机器判定':row.machine,'一次复判':row.firstReview,'最终复判':row.secondReview,
+                  '检测结果':row.resultClass,'器件检测结果':row.resultDefect
+                });
+              }
+            }
+          }
+        }
+        return records;
+      };
+      const judge = value => value ? '<span class="judge bad">'+value+'</span>' : '—';
+      function matchesDetail(row) {
+        const {templates,results,barcode,device,start,end} = appliedFilters;
+        const time = row.startTime.replace(' ','T').slice(0,16);
+        const name = window.spcComboSamples?.devices.find(item => item.sn===row.sn)?.name || '';
+        return (results.length ? results.includes(row.resultClass) : matchesMouth(row))
+          && (window.spcTemplatePicker?.matches(templates,row.project) ?? !templates.length)
+          && normalizeQuery(row.barcode).includes(barcode)
+          && normalizeQuery(row.sn+' '+name).includes(device)
+          && (!start || time>=start) && (!end || time<=end);
+      }
+      const renderComponentRows = (rows,path) => {
+        rowsBody.innerHTML = rows.map((row,index) => `<tr><td class="sticky-seq">${index+1}</td><td class="sticky-order" title="${row.pcb}"><a class="pcb-view-link" href="#" title="模拟打开单板分析">${row.pcb}</a></td><td title="${row.barcode}">${row.barcode}</td><td>${row.project}</td><td>${row.packageName}</td><td>${row.defectType}</td><td data-component-part title="${row.partNumber}">${row.partNumber}</td><td data-component-position>${row.position}</td><td>${row.sn}</td><td><button class="image-thumb" type="button" data-image-preview="RGB图" aria-label="查看 RGB图"></button></td><td><button class="image-thumb" type="button" data-image-preview="白图" aria-label="查看 白图"></button></td><td>${row.panel}</td><td>${row.startTime}</td><td>${judge(row.machine)}</td><td>${judge(row.firstReview)}</td><td>${judge(row.secondReview)}</td><td>${judge(row.resultDefect)}</td></tr>`).join('');
         selectionPath.innerHTML = path;
         countText.textContent = `共${rows.length}条`;
-        exportRoot.disabled = false;
-        exportLeaf.disabled = !leafSelected;
+        syncComponentExport();
         lastRowSignature = rows.map(row => row.pcb).join('|');
       };
-      const showRows = (config,root,leaf) => renderComponentRows(
-        componentRows(config,root,leaf),
-        `<b>${root.name}</b> / ${leaf}`,
-        {leafSelected:true}
-      );
-      const showRootRows = (config,root) => renderComponentRows(
-        root.leaves.flatMap(([leaf]) => componentRows(config,root,leaf)),
-        `<b>${root.name}</b> / 全部${config.leafLabel}`
-      );
+      function renderCheckedRows(rootCode = '', leafName = '') {
+        const roots = new Map(currentConfig.roots.map(root => [root.code, root]));
+        const checked = [...tree.querySelectorAll('[data-tree-leaf]')].filter(button =>
+          includedInView(button) &&
+          (!rootCode || button.dataset.parentRoot === rootCode) &&
+          (!leafName || button.dataset.treeLeaf === leafName)
+        );
+        if (!checked.length) {
+          clearRows('暂无勾选数据');
+          return;
+        }
+        const rows = checked.flatMap(button =>
+          componentRows(currentConfig, roots.get(button.dataset.parentRoot), button.dataset.treeLeaf)
+        ).filter(matchesDetail);
+        if (!rows.length) {
+          clearRows('暂无匹配的器件记录');
+          return;
+        }
+        const path = leafName ? roots.get(rootCode).name + ' / ' + leafName : treePristine ? '全部器件' : '已勾选项';
+        renderComponentRows(rows, path);
+      }
+      function refreshCheckedData() {
+        renderDistribution();
+        renderCheckedRows();
+      }
+      tree.addEventListener('change', event => {
+        if (!event.target.matches('.tree-check')) return;
+        treePristine=false;
+        syncComponentExport();
+        selectedRoot = '';
+        selectedLeaf = '';
+        tree.querySelectorAll('.on').forEach(item => item.classList.remove('on'));
+        queueMicrotask(refreshCheckedData);
+      });
+      document.querySelectorAll('[data-tree-bulk]').forEach(button => {
+        button.addEventListener('click', () => {
+          const checks = [...tree.querySelectorAll('.tree-check')];
+          for (const check of checks) check.checked = button.dataset.treeBulk === 'all' || !check.checked;
+          checks[0]?.dispatchEvent(new Event('change',{bubbles:true}));
+        });
+      });
+      new MutationObserver(refreshCheckedData).observe(tree,{childList:true,subtree:true});
       const clearRows = message => {
-        rowsBody.innerHTML = `<tr class="empty-row"><td colspan="15">${message}</td></tr>`;
+        rowsBody.innerHTML = `<tr class="empty-row"><td colspan="${rowsBody.closest('table').tHead.rows[0].cells.length}">${message}</td></tr>`;
         selectionPath.textContent = message;
         countText.textContent = '共0条';
-        exportRoot.disabled = true;
-        exportLeaf.disabled = true;
+        syncComponentExport();
         lastRowSignature = '';
       };
       const renderDimension = key => {
         currentDimension = key;
+        treePristine = true;
+
         selectedRoot = '';
         selectedLeaf = '';
         const config = getFilteredConfig(key);
@@ -273,11 +527,9 @@
         treeTitle.textContent = config.label;
         const leafCount = config.roots.reduce((sum,root) => sum + root.leaves.length,0);
         treeSummary.textContent = `共 ${config.roots.length} ${config.summaryUnit} · ${leafCount} ${config.leafUnit}`;
-        exportRoot.textContent = `导出所选${config.rootLabel}`;
-        exportLeaf.textContent = `导出所选${config.leafLabel}`;
         renderOverviewChart(config);
         renderTree(config);
-        clearRows(`请选择具体${config.leafLabel}`);
+        clearRows("暂无勾选数据");
       };
 
       tree.addEventListener('click',event => {
@@ -290,9 +542,7 @@
           tree.querySelectorAll('[data-tree-leaf]').forEach(item => item.classList.remove('on'));
           group.classList.add('expanded');
           rootButton.setAttribute('aria-expanded','true');
-          const config = currentConfig;
-          const root = config.roots.find(item => item.code===selectedRoot);
-          showRootRows(config,root);
+          renderCheckedRows(selectedRoot);
           return;
         }
         const leafButton = event.target.closest('[data-tree-leaf]');
@@ -300,9 +550,7 @@
         selectedRoot = leafButton.dataset.parentRoot;
         selectedLeaf = leafButton.dataset.treeLeaf;
         tree.querySelectorAll('[data-tree-leaf]').forEach(item => item.classList.toggle('on',item===leafButton));
-        const config = currentConfig;
-        const root = config.roots.find(item => item.code===selectedRoot);
-        showRows(config,root,selectedLeaf);
+        renderCheckedRows(selectedRoot,selectedLeaf);
       });
       document.querySelectorAll('[data-export-dimension]').forEach(tab => tab.addEventListener('click',() => renderDimension(tab.dataset.exportDimension)));
       queryInput.addEventListener('input',() => { queryState[currentDimension][queryInput.dataset.queryField] = queryInput.value; });
@@ -337,6 +585,80 @@
         get queryState(){ return JSON.parse(JSON.stringify(queryState)); }
       };
     })();
-    const preview=document.querySelector('.image-preview');document.addEventListener('click',event=>{const button=event.target.closest('[data-image-preview]');if(button){preview.classList.add('open');preview.setAttribute('aria-hidden','false');preview.querySelector('[data-preview-title]').textContent=button.dataset.imagePreview;preview.querySelector('[data-preview-image]').textContent=button.dataset.imagePreview+'占位预览';}if(event.target===preview||event.target.closest('.image-preview-close')){preview.classList.remove('open');preview.setAttribute('aria-hidden','true');}});  </script>
-<script src="barcode-query-component.js"></script><script src="sidebar-collapse.js"></script><script src="metric-card-catalog.js"></script><link rel="stylesheet" href="metric-appearance.css"><script src="metric-appearance.js"></script><link rel="stylesheet" href="metric-scope.css"><script src="metric-scope.js"></script><link rel="stylesheet" href="chart-config-enhance.css"><script src="chart-config-enhance.js"></script><link rel="stylesheet" href="quality-config-template.css"><link rel="stylesheet" href="chart-live-preview.css"><link rel="stylesheet" href="chart-measure-fields.css"><link rel="stylesheet" href="shared-analysis-editor.css"><script src="quality-config-template.js"></script><script src="chart-measure-fields.js"></script><script src="copy-cascade.js"></script><script src="shared-analysis-editor.js"></script><link rel="stylesheet" href="chart-copy-menu.css"><link rel="stylesheet" href="metric-scope.css"><link rel="stylesheet" href="chart-scope.css"><script src="chart-scope.js"></script><link rel="stylesheet" href="chart-time-grain.css"><script src="chart-time-grain.js"></script><link rel="stylesheet" href="layout-interactions.css"><script src="layout-interactions.js"></script><link rel="stylesheet" href="editor-header.css"><script src="editor-header.js"></script><script src="runtime-nav-order.js"></script><link rel="stylesheet" href="unified-select.css"><script src="unified-select.js"></script><link rel="stylesheet" href="combo-layout.css?v=20261020-menu-position"><script src="combo-data.js"></script><script src="combo-layout.js?v=20261020-move-menu"></script><link rel="stylesheet" href="radar-config.css"><script src="radar-config.js"></script><link rel="stylesheet" href="page-time-filter.css"><script src="page-time-filter.js"></script><link rel="stylesheet" href="chart-tooltips.css"><script src="chart-tooltips.js"></script><script src="system-icons.js"></script><script src="component-tree-checkboxes.js"></script></body>
+
+    const preview = document.querySelector('.image-preview');
+    const image = preview.querySelector('[data-preview-image]');
+    const action = name => preview.querySelector('[data-preview-action="'+name+'"]');
+    let records = [], index = 0, scale = 1, angle = 0, type, opener;
+    function updatePreview(reset = false) {
+      if (reset) { scale = 1; angle = 0; }
+      image.style.backgroundImage = type === '白图' ? 'url(component-sample-white.png)' : 'url(component-sample-rgb.png)';
+      image.dataset.type = type;
+      image.style.transform = 'rotate('+angle+'deg) scale('+scale+')';
+      const row = records[index];
+      preview.querySelector('[data-preview-pcb]').textContent = row.querySelector('.pcb-view-link')?.textContent.trim() || '—';
+      preview.querySelector('[data-preview-position]').textContent = row.querySelector('[data-component-position]')?.textContent.trim() || '—';
+      preview.querySelector('[data-preview-part]').textContent = row.querySelector('[data-component-part]')?.textContent.trim() || '—';
+      preview.querySelector('[data-preview-caption]').textContent = (index+1)+' / '+records.length;
+      const previousRow = row.parentElement.querySelector('.preview-current-row');
+      if (previousRow !== row) {
+        previousRow?.classList.remove('preview-current-row');
+        row.classList.add('preview-current-row');
+        const scroller = row.closest('.component-tablebox');
+        const horizontalOffset = scroller?.scrollLeft;
+        row.scrollIntoView({block:'nearest',inline:'nearest'});
+        if (scroller) scroller.scrollLeft = horizontalOffset;
+      }
+      preview.querySelectorAll('[data-preview-type]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.previewType === type)));
+      action('previous').disabled = index === 0;
+      action('next').disabled = index === records.length - 1;
+      action('out').disabled = scale <= .5;
+      action('in').disabled = scale >= 3;
+    }
+    function runPreviewAction(name) {
+      if (name === 'close') {
+        preview.classList.remove('open');
+        preview.setAttribute('aria-hidden','true');
+        const activeThumbnail = [...records[index]?.querySelectorAll('[data-image-preview]') || []]
+          .find(button => button.dataset.imagePreview === type);
+        (activeThumbnail || opener)?.focus({preventScroll:true});
+        return;
+      }
+      if (name === 'previous' || name === 'next') {
+        index = Math.max(0, Math.min(records.length-1,index+(name==='next'?1:-1)));
+        updatePreview(true);
+        return;
+      }
+      if (name === 'in' || name === 'out') scale = Math.max(.5, Math.min(3,scale+(name==='in'?.25:-.25)));
+      if (name === 'clockwise' || name === 'counter') angle += name==='clockwise'?90:-90;
+      updatePreview();
+    }
+    document.addEventListener('click', event => {
+      const thumbnail = event.target.closest('[data-image-preview]');
+      if (thumbnail) {
+        opener = thumbnail;
+        records = [...thumbnail.closest('tbody').rows].filter(row => !row.hidden && getComputedStyle(row).display !== 'none' && row.querySelector('[data-image-preview]'));
+        index = records.indexOf(thumbnail.closest('tr'));
+        if (index < 0) return;
+        type = thumbnail.dataset.imagePreview;
+        preview.classList.add('open');
+        preview.setAttribute('aria-hidden','false');
+        updatePreview(true);
+        action('close').focus();
+      }
+      if (event.target === preview) runPreviewAction('close');
+      const control = event.target.closest('[data-preview-action]');
+      if (control && preview.contains(control)) runPreviewAction(control.dataset.previewAction);
+      const tab = event.target.closest('[data-preview-type]');
+      if (tab && preview.contains(tab)) { type = tab.dataset.previewType; updatePreview(true); }
+    });
+    document.addEventListener('keydown', event => {
+      if (!preview.classList.contains('open')) return;
+      const name = {Escape:'close',ArrowLeft:'previous',ArrowRight:'next'}[event.key];
+      if (name) {event.preventDefault();runPreviewAction(name);}
+    });
+</script>
+<script src="barcode-query-component.js"></script><script src="metric-card-catalog.js"></script><link rel="stylesheet" href="metric-appearance.css"><script src="metric-appearance.js"></script><link rel="stylesheet" href="metric-scope.css"><script src="metric-scope.js"></script><link rel="stylesheet" href="chart-config-enhance.css"><script src="chart-config-enhance.js"></script><link rel="stylesheet" href="quality-config-template.css"><link rel="stylesheet" href="chart-live-preview.css"><script src="chart-viewport.js"></script><link rel="stylesheet" href="chart-measure-fields.css"><link rel="stylesheet" href="shared-analysis-editor.css"><script src="quality-config-template.js"></script><script src="chart-measure-fields.js"></script><script src="copy-cascade.js"></script><script src="defect-distribution.js"></script><script src="shared-analysis-editor.js"></script><link rel="stylesheet" href="chart-copy-menu.css"><link rel="stylesheet" href="metric-scope.css"><link rel="stylesheet" href="chart-scope.css"><script src="chart-scope.js"></script><link rel="stylesheet" href="chart-time-grain.css"><script src="chart-time-grain.js"></script><link rel="stylesheet" href="layout-interactions.css"><script src="layout-interactions.js"></script><link rel="stylesheet" href="editor-header.css"><script src="editor-header.js"></script><link rel="stylesheet" href="unified-select.css"><script src="unified-select.js"></script><link rel="stylesheet" href="combo-layout.css?v=20261020-menu-position"><script src="combo-data.js"></script><script src="combo-layout.js?v=20261020-move-menu"></script><link rel="stylesheet" href="radar-config.css"><script src="radar-config.js"></script><link rel="stylesheet" href="page-time-filter.css"><script src="page-time-filter.js"></script><link rel="stylesheet" href="chart-tooltips.css"><script src="chart-tooltips.js"></script><script src="system-icons.js"></script><script src="component-tree-checkboxes.js"></script><script src="spc-new-navigation.js"></script><script>document.addEventListener("DOMContentLoaded",()=>{requestAnimationFrame(()=>{document.getElementById("initial-content-guard")?.remove()})},{once:true});</script><script src="template-picker.js"></script><link rel="stylesheet" href="selected-export.css"><script src="export-sample-images.js"></script><script src="export-bundle.js"></script><script src="selected-export.js"></script>
+<link rel="stylesheet" href="spc-arco-theme.css">
+</body>
 </html>

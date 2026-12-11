@@ -1,0 +1,1 @@
+(()=>{const frame=document.querySelector('iframe[title="制程能力分析"]');if(!frame)return;const sync=()=>frame.contentWindow?.postMessage({type:'spc-theme',theme:document.body.classList.contains('proto-dark')?'dark':'light'},'*');frame.addEventListener('load',sync);new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync()})();

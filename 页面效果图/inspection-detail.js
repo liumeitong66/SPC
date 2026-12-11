@@ -15,6 +15,8 @@
         : projects[requestedUuid] || { ...projects[Object.keys(projects)[0]], name:query.get('name') || '当前项目' };
       const number = value => new Intl.NumberFormat('zh-CN').format(value);
       let activeMouth = device && ['original', 'review', 'second'].includes(query.get('mouth')) ? query.get('mouth') : 'review';
+      window.spcInspectionMetricScope = () => ({device:device?.name,project:device?null:
+        projects[requestedUuid]?requestedUuid:Object.keys(projects)[0],mouth:activeMouth});
       const mouthProfile = {
         original:{yieldDelta:-5.92,componentNgFactor:1.65,dppmFactor:1.65},
         review:{yieldDelta:0,componentNgFactor:1,dppmFactor:1},
@@ -23,23 +25,11 @@
       const activeProfile = () => mouthProfile[activeMouth] || mouthProfile.review;
       const activeYield = () => Math.max(0,Math.min(100,parseFloat(project.yield)+activeProfile().yieldDelta));
 
-      const resultPairs = [['不良','误报'],['良好','直通'],['不良','不良'],['良好','直通'],['不良','误报'],['良好','良好']];
-      const secondPairs = [['良好','J20816 · 李明'],['—','—'],['不良','J20731 · 赵敏'],['良好','J20816 · 李明'],['漏报','J20731 · 赵敏'],['—','—']];
-      const areaByDevice = {'AOI-01':'区域A','AOI-02':'区域B','AOI-03':'区域C','AOI-04':'区域D','AOI-05':'区域B','AOI-06':'区域C','AOI-07':'区域A','AOI-08':'区域D','AOI-09':'区域A','AOI-10':'区域B','AOI-11':'区域C','AOI-12':'区域D'};
+      const areaByDevice = window.spcSampleDeviceAreas;
       document.querySelector('[data-project-name]').textContent = device
         ? `${device.name} · ${device.sn} · 设备位置：${areaByDevice[device.name] || '未知'}`
         : query.get('name') || project.name;
-      const pcbRows = Array.from({length:6},(_,index) => {
-        const [name,sn] = project.devices[index%project.devices.length];
-        const [algorithm,review] = resultPairs[index];
-        const [second,secondReviewer] = secondPairs[index];
-        const stamp = 29-index*2;
-        const template = device?.projects[index % device.projects.length];
-        const templateName = template?.name || project.name;
-        const barcodeBase = `SY-${name.replace('AOI-','')}-${templateName.split('_')[0]}-${String(index+1).padStart(2,'0')}`;
-        const barcodes = index%3===0 ? [barcodeBase,`${barcodeBase}-A`] : index%3===2 ? [barcodeBase,`${barcodeBase}-A`,`${barcodeBase}-B`] : [barcodeBase];
-        return {device:name,sn,templateName,templateUuid:template?.uuid,area:areaByDevice[name]||'区域A',id:`${(device ? name + '-' : '') + templateName.replace(/[^A-Za-z0-9]/g,'')}_${String(index+1).padStart(2,'0')}_20260804`,barcode:barcodes.join(','),algorithm,review,second,secondReviewer,total:2350+index*130,ok:algorithm==='良好'?2480+index*100:2338+index*126,time:`2026-08-04 14:${String(stamp).padStart(2,'0')}:18`,duration:(9.41+index*.37).toFixed(2),reviewer:['J20678 · 张三','J20542 · 王芳','J20911 · 陈杰'][index%3]};
-      });
+      const pcbRows = window.spcSamplePcbRows(project,device);
       const deviceStats = () => (device ? device.projects.map(item => [item.name, device.sn]) : project.devices).map(([name,sn],index,items) => {
         const base = Math.floor(project.total/items.length);
         const total = index===items.length-1 ? project.total-base*(items.length-1) : base;
@@ -122,7 +112,7 @@
           const rowTime = row.time.replace(' ', 'T').slice(0, 16);
           const searchValue = device ? row.templateName : row.sn + ' ' + row.device;
           return (!barcodeKeyword || row.barcode.toLowerCase().includes(barcodeKeyword))
-            && searchValue.toLowerCase().includes(searchTerm)
+            && (device ? (window.spcTemplatePicker?.matches(searchTerm,searchValue) ?? !searchTerm) : searchValue.toLowerCase().includes(searchTerm))
             && (!startTime || rowTime >= startTime)
             && (!endTime || rowTime <= endTime)
             && (device
@@ -139,9 +129,9 @@
           }
           return '02B-单板记录详情.html?'+params.toString();
         });
-        document.querySelector('[data-project-pcb-total]').textContent = `共${rows.length}条`;document.querySelector('[data-project-export]').disabled=true;
+        document.querySelector('[data-project-pcb-total]').textContent = `共${rows.length}条`;
       };
-      document.querySelector('.project-pcb-panel').addEventListener('change',event=>{if(event.target.matches('input[type=checkbox]'))document.querySelector('[data-project-export]').disabled=!document.querySelector('.project-pcb-panel tbody input[type=checkbox]:checked')});deviceInput.addEventListener('focus',renderDeviceHistory);
+      deviceInput.addEventListener('focus',renderDeviceHistory);
       deviceInput.addEventListener('input',renderDeviceHistory);
       deviceInput.addEventListener('keydown',event => { if(event.key==='Enter'){ event.preventDefault(); queryButton.click(); } });
       deviceHistoryMenu.addEventListener('click',event => { const option=event.target.closest('[data-history-value]'); if(!option)return; deviceInput.value=option.dataset.historyValue; deviceInput.focus(); closeDeviceHistory(); });

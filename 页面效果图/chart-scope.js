@@ -11,10 +11,12 @@
   const enumerations = {
     '缺陷类型':['缺件','错位/偏移','错件','少锡','多锡','虚焊','连锡','立碑','极反','多件','翻件','本体浮高','翘脚','爬锡不良','损件','飞件','跨件连锡','脏污异物','锡球','金手指缺陷','红胶','侧立','偏移','其他','冷焊','少胶','多胶','桥丝断裂','测距NG','SN NG'],
     '判定结果':['机器判定','一次复判','最终复判'],
+    '检测结果':['良好','不良','直通','误报','漏报'],
     '机器判定结果':['良好','不良'],
     '一次复判结果':['良好','不良','直通','误报','漏报'],
     '最终复判结果':['良好','不良','直通','误报','漏报']
   };
+  window.spcChartScopeOptionOrder=field=>enumerations[field];
   const fields=()=>{
     const root=drawer(),values=[...root?.querySelectorAll('[data-quality-config="dimension"] option,[data-heatmap="x"] option,[data-heatmap="y"] option')||[]].map(option=>window.spcNormalizeScopeField?.(option.textContent.trim())||option.textContent.trim()).filter(Boolean);
     return [...new Set(values.length?values:['类别'])];

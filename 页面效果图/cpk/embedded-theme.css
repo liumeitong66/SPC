@@ -1,0 +1,50 @@
+html[data-theme=light]{color-scheme:light;--bg:var(--spc-theme-bg)!important;--panel:#fff!important;--line:var(--spc-theme-line)!important;--ink:var(--spc-theme-ink)!important;--muted:var(--spc-theme-muted)!important;--blue:var(--spc-theme-primary)!important}
+html[data-theme=light] body{background:var(--spc-theme-bg)!important;color:var(--spc-theme-text)!important}
+html[data-theme=light] :is(.board-panel,.chart-side,.right-rail,.results,.chart-card,.report-toolbar,.pad-refs,.pad-viewport,.modal,.dialog){background:#fff!important;border-color:var(--spc-theme-line)!important;color:var(--spc-theme-text)!important;border-radius:4px}
+html[data-theme=light] :is(button,input,select,.board-row,.board-select,.metric-row,.metric-table td,.metric-table th,table,td,th){background:#fff!important;color:var(--spc-theme-text)!important;border-color:var(--spc-theme-line)!important}
+html[data-theme=light] :is(button,input,select){border-color:var(--spc-theme-control-line)!important;border-radius:4px}
+html[data-theme=light] :is(h1,h2,h3,strong,b){color:var(--spc-theme-ink)!important}
+html[data-theme=light] :is(.muted,small,label){color:var(--spc-theme-muted)!important}
+html[data-theme=light] :is(button.active,.tab.active,.subtab.active,.selected){background:var(--spc-theme-selection)!important;color:var(--spc-theme-primary)!important}
+html[data-theme=light] button.primary{background:var(--spc-theme-primary)!important;border-color:var(--spc-theme-primary)!important;color:white!important}
+html[data-theme=light] button.primary:not(:disabled):hover{background:#4080ff!important;border-color:#4080ff!important}
+html[data-theme=light] button.primary:disabled{background:#94bfff!important;border-color:#94bfff!important}
+html[data-theme=light] canvas{background:white!important}
+html[data-theme=light] :is(#query-form,.query-field,.query-dates,.query-actions,.query-picker,.query-options,.related-stats,.related-stats .details,.related-stats .details div){background:#fff!important;color:#334155!important;border-color:#dce3ec!important}html[data-theme=light] :is(.query-picker summary,.query-picker summary span,.related-stats dt,.related-stats dd,.related-stats h2){color:#334155!important;border-color:#e5eaf1!important}html[data-theme=light] .query-picker[open] .query-options{box-shadow:0 4px 16px #102a4c18}html[data-theme=light] #query-form label{color:#64748b!important}
+/* Both tab rows follow the active view or measurement. */
+html[data-theme] :is(#analysis-tabs,#parameters) button {
+  background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:0;box-shadow:none;color:var(--muted)!important;padding:8px 12px;
+}
+html[data-theme] :is(#analysis-tabs,#parameters) button[aria-pressed=true] {
+  color:var(--blue)!important;border-bottom-color:var(--blue)!important;font-weight:700;
+}
+html[data-theme=light] :is(#trend-detail-panel,#trend-detail-tools,#trend-results,.trend-group-control) {
+  background:#fff!important;color:#334155!important;border-color:#dce3ec!important;
+}
+html[data-theme=light] #trend-results th {background:var(--spc-theme-bg)!important}
+html[data-theme=light] #trend-results tr:has(button[aria-pressed=true]) td {background:var(--spc-theme-selection)!important}
+html[data-theme=light] #query-form .query-picker > summary {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:32px;padding:5px 10px;background:#f7f8fa;border:1px solid #dce3ec;
+  border-radius:4px;list-style:none;
+}
+html[data-theme=light] .query-picker > summary::-webkit-details-marker {display:none}
+html[data-theme=light] .query-picker > summary span {overflow:hidden;text-overflow:ellipsis}
+html[data-theme=light] .query-picker > summary::after {
+  content:"";width:6px;height:6px;flex:none;border:solid #4e5969;
+  border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+html[data-theme=light] .query-picker[open] > summary {border-color:#165dff!important}
+html[data-theme=light] #query-form .query-picker .query-pop {
+  background:#fff;border:1px solid #dce3ec;border-radius:6px;
+  padding:8px;box-shadow:0 4px 16px #102a4c22;
+}
+html[data-theme=light] .query-pop > input[type=search] {min-height:32px;border-radius:4px;outline-offset:0}
+html[data-theme=light] .query-pop .query-options > label {
+  gap:8px;padding:5px 8px;border-radius:4px;color:#334155!important;
+}
+html[data-theme=light] .query-pop .query-options > label:hover,
+html[data-theme=light] .query-pop .query-options > label:has(:checked) {background:#e8f3ff}
+html[data-theme=light] :is(.legend,.related-stats dt) {color:#334155!important}
+html[data-theme=light] .legend i {width:18px;border-top-width:3px}

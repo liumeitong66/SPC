@@ -11,9 +11,10 @@
     node.className = 'result ' + value.toLowerCase();
   }
   const categories = { OK: { OK: '良好', NG: '漏报' }, NG: { OK: '误报', NG: '不良' } };
-  const result = machine === 'OK' && query.get('first') === '直通' ? '直通' : categories[machine][first];
+  const result = ['良好','不良','直通','误报','漏报'].includes(query.get('result')) ? query.get('result') : machine === 'OK' && query.get('first') === '直通' ? '直通' : categories[machine][first];
   const resultNode = document.querySelector('[data-board-detection-result]');
   resultNode.textContent = result;
+  document.getElementById('basic-result').textContent = result;
   resultNode.className = 'result ' + ({ 良好: 'ok', 直通: 'ok', 不良: 'ng', 漏报: 'ng', 误报: 'repass' })[result];
   const fromDevice = query.get('from') === 'device';
   if (!fromDevice && query.get('from') !== 'project') return;

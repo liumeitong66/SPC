@@ -1,0 +1,29 @@
+/* Arco light palette applied to the existing static controls. */
+body:not(.proto-dark) .main {
+  --component-primary:#165dff;
+  --component-soft:#e8f3ff;
+  --component-line:#e5e6eb;
+  --component-fill:#f2f3f5;
+  --ink:#1d2129;
+  --blue:var(--component-primary);
+  --line:var(--component-line);
+  background:#f7f8fa;
+}
+body:not(.proto-dark) .main :is(.panel,.page-visual-region,.dimension-tabs) {
+  background:#fff;border:1px solid var(--component-line);border-radius:4px;box-shadow:none;
+}
+body:not(.proto-dark) .main .page-visual-body {background:var(--component-fill)}
+body:not(.proto-dark) .main :is(.phead,.page-visual-head,.component-toolbar) {border-color:var(--component-line)}
+body:not(.proto-dark) .main .dimension-tab.on {color:var(--component-primary);border-color:var(--component-primary)}
+body:not(.proto-dark) .main :is(.control,.btn,.page) {border-radius:2px}
+body:not(.proto-dark) .main .control {background:var(--component-fill);border-color:transparent}
+body:not(.proto-dark) .main .btn {background:var(--component-fill);color:#4e5969;border-color:transparent}
+body:not(.proto-dark) .main .btn.primary {background:var(--component-primary);border-color:var(--component-primary);color:white}
+body:not(.proto-dark) .main .btn.primary:hover {background:#4080ff;border-color:#4080ff}
+body:not(.proto-dark) .main .component-table th {background:#f2f3f5;color:#4e5969}
+body:not(.proto-dark) .main :is(.tree-type,.tree-position).on {background:var(--component-soft);color:#0e42d2}
+body:not(.proto-dark) .main .pcb-view-link {color:var(--component-primary)}
+body:not(.proto-dark) .main .export-bar-track {background:var(--component-fill)}
+.system-distribution .export-bar-row{display:grid;grid-template-columns:70px minmax(0,1fr) 52px;width:100%;gap:10px}
+.system-distribution .export-bar-track{width:100%;min-width:0;height:10px;background:#e5e6eb}
+.system-distribution .export-bar-fill{height:100%;border-radius:2px}
